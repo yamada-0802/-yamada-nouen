@@ -22,3 +22,14 @@
 #gallery-list figure{width:100%;min-width:0;align-self:start}
 #gallery-list img{display:block;width:100%;height:auto}
 @media(max-width:700px){#gallery-list{display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x proximity}#gallery-list figure{flex:0 0 76%;width:auto;scroll-snap-align:start}}
+
+/* 実物写真の自然な比率を保ち、赤肉と黄肉を横に並べる。 */
+.about-photo{aspect-ratio:auto}
+.about-photo img{height:auto;object-fit:contain}
+.product-pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-content:center;align-items:start;gap:12px;padding:20px;min-width:0}
+.product-pair figure{margin:0;min-width:0}
+.product-pair img{display:block;width:100%;height:auto}
+.product-pair figcaption{text-align:center;margin-top:8px;font-size:14px;color:#101518}
+.info{background-image:url('../assets/images/farm-watermelon-rows.webp');background-position:center 42%}
+.info.photo-background:before{background:rgba(8,18,27,.78)}
+@media(max-width:700px){.product-pair{aspect-ratio:auto;min-height:0;padding:20px 6%;gap:12px}.info{background-position:center 35%}}
