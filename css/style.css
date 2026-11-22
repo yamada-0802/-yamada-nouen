@@ -44,3 +44,16 @@
 .product-pair figcaption{text-align:left;margin-top:6px}
 .product-details{padding:4px 6% 28px}
 @media(max-width:700px){.product-copy{padding-top:25px}.product-pair{gap:12px}.product-details{padding-bottom:25px}}
+
+/* 農園紹介の実写真にHTMLの文字を重ねる。 */
+#about{position:relative;isolation:isolate;display:block;overflow:hidden;min-height:520px;padding:56px 8%;background:#08121b}
+#about .about-photo{position:absolute;inset:0;z-index:-2;aspect-ratio:auto;border:0;border-radius:0;background:transparent}
+#about .about-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 43%}
+#about:before{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(8,18,27,.88),rgba(8,18,27,.65) 53%,rgba(8,18,27,.20))}
+#about .about-copy{max-width:640px}
+#about h2{margin-bottom:24px}
+#about .about-copy>p{line-height:2.1;margin-bottom:28px}
+#about .about-details summary{background:rgba(8,18,27,.35)}
+#about .about-details[open]{padding-bottom:12px}
+#about .about-details p{max-width:600px;line-height:2}
+@media(max-width:700px){#about{min-height:500px;padding:32px 6% 42px}#about:before{background:linear-gradient(180deg,rgba(8,18,27,.88),rgba(8,18,27,.69) 58%,rgba(8,18,27,.22))}#about .about-photo img{object-position:53% center}#about .about-copy>p{line-height:2.1;margin-bottom:24px}}
