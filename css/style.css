@@ -33,3 +33,14 @@
 .info{background-image:url('../assets/images/farm-watermelon-rows.webp');background-position:center 42%}
 .info.photo-background:before{background:rgba(8,18,27,.78)}
 @media(max-width:700px){.product-pair{aspect-ratio:auto;min-height:0;padding:20px 6%;gap:12px}.info{background-position:center 35%}}
+
+/* 商品紹介は見出し・説明、写真、詳細リンクの順に統一。 */
+.product{display:block;background:#fff}
+.product-copy{padding:30px 6% 16px}
+.product-copy p:last-child{margin-bottom:0}
+.product-pair{background:#fff;padding:0 6% 12px;gap:16px;max-width:1040px;margin:0 auto}
+.product-pair img{aspect-ratio:1;object-fit:contain;background:#fff;filter:brightness(1.06) saturate(1.15) contrast(1.03)}
+.product-pair figure:nth-child(2) img{filter:brightness(1.05) saturate(1.24) contrast(1.03)}
+.product-pair figcaption{text-align:left;margin-top:6px}
+.product-details{padding:4px 6% 28px}
+@media(max-width:700px){.product-copy{padding-top:25px}.product-pair{gap:12px}.product-details{padding-bottom:25px}}
