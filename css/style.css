@@ -57,3 +57,21 @@
 #about .about-details{margin:0 8%}
 #about .about-details summary{background:transparent}
 @media(max-width:700px){#about{padding:28px 0}#about h2{margin-left:6%;margin-right:6%}#about .about-details{margin-left:6%;margin-right:6%}#about .about-intro{padding:18px 6%;margin-bottom:20px}#about .about-photo img{object-position:center 47%}}
+
+/* 白い商品欄をサイトになじむ紺色の紹介欄へ。 */
+#product{background:#132b3d;color:#f7f7f5;padding:38px 0 30px}
+#product .product-copy{text-align:center;padding:0 6% 28px}
+#product .eyebrow{color:#b9d8e8;font-size:12px;letter-spacing:.24em;margin-bottom:12px}
+#product h2{font-size:clamp(27px,3.5vw,42px);margin:0 0 20px}
+#product .product-copy>p:last-child{line-height:2}
+#product .product-pair{background:transparent;max-width:1040px;padding:0 6%;gap:24px}
+#product .product-pair img{aspect-ratio:auto;height:auto;background:transparent}
+#product .product-pair figcaption{color:#f7f7f5;margin-top:12px;text-align:left}
+#product .product-type{display:block;color:#b9d8e8;font-size:14px;margin-bottom:3px}
+#product .product-pair h3{font-family:'Noto Serif JP','Hiragino Mincho ProN','Yu Mincho',serif;font-weight:400;font-size:clamp(19px,2.4vw,29px);line-height:1.5;margin:0 0 7px}
+#product .product-pair figcaption p{color:#e0e8ed;font-size:14px;margin:0;line-height:1.8}
+#product .product-message{font-family:'Noto Serif JP','Hiragino Mincho ProN','Yu Mincho',serif;text-align:center;border-top:1px solid #6f9db5;margin:30px 6% 0;padding-top:20px;font-size:20px;letter-spacing:.06em}
+#product .product-details{padding:20px 6% 0;text-align:center}
+#product summary{background:transparent;color:#f7f7f5;border-color:#7593a5}
+#product .product-details details>p{max-width:640px;margin:12px auto 0;text-align:left}
+@media(max-width:700px){#product{padding-top:30px;padding-bottom:28px}#product .product-copy{padding-bottom:22px}#product .product-pair{gap:14px}#product .product-pair figcaption p{font-size:12px}#product .product-type{font-size:12px}#product .product-message{font-size:17px;margin-top:24px;padding-top:18px}}
