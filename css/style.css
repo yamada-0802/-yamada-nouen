@@ -75,3 +75,16 @@
 #product summary{background:transparent;color:#f7f7f5;border-color:#7593a5}
 #product .product-details details>p{max-width:640px;margin:12px auto 0;text-align:left}
 @media(max-width:700px){#product{padding-top:30px;padding-bottom:28px}#product .product-copy{padding-bottom:22px}#product .product-pair{gap:14px}#product .product-pair figcaption p{font-size:12px}#product .product-type{font-size:12px}#product .product-message{font-size:17px;margin-top:24px;padding-top:18px}}
+
+/* 提供ロゴを元の形のまま、紺色のページに合わせて表示。 */
+.brand-header{display:block;line-height:0;flex-shrink:0}
+.brand-header img{display:block;width:200px;height:auto;filter:none;mix-blend-mode:screen}
+.hero.hero-brand{height:auto;min-height:0;display:flex;flex-direction:column;align-items:center;padding:46px 6% 52px;background:#08121b;background-image:none;text-align:center}
+.brand-lockup{width:min(100%,500px)}
+.brand-main{display:block;width:100%;height:auto;filter:none;mix-blend-mode:screen}
+.brand-english{display:flex;align-items:center;justify-content:center;gap:18px;font-family:Arial,sans-serif;font-size:clamp(17px,2.4vw,27px);font-weight:600;letter-spacing:.19em;line-height:1.5;margin:12px 0 0;color:#f4f2ea;white-space:nowrap}
+.brand-english:before,.brand-english:after{content:'';display:block;flex:0 1 46px;height:3px;background:#00a4df;border-radius:2px}
+.brand-location{font-family:'Noto Serif JP','Hiragino Mincho ProN','Yu Mincho',serif;font-size:19px;letter-spacing:.16em;line-height:1.8;margin:26px 0 0;color:#f4f2ea}
+.brand-accessible{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip-path:inset(50%);white-space:nowrap!important;border:0!important}
+@media(max-width:1000px){.brand-header img{width:175px}}
+@media(max-width:700px){.brand-header img{width:155px}.hero.hero-brand{padding:38px 10% 42px}.brand-lockup{width:min(100%,340px)}.brand-english{font-size:17px;gap:10px;letter-spacing:.12em;margin-top:9px}.brand-english:before,.brand-english:after{flex-basis:25px;height:3px}.brand-location{font-size:16px;letter-spacing:.12em;margin-top:22px}}
