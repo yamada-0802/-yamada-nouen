@@ -110,3 +110,8 @@
 .brand-scroll span{display:block;width:15px;height:15px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:translateY(-4px) rotate(45deg)}
 @media(max-width:700px){.brand-scroll{height:26px;margin-top:8px}.brand-scroll span{width:12px;height:12px}}
 @media(max-width:700px) and (max-height:740px){.hero.hero-brand{padding-top:10px;padding-bottom:12px}.brand-lockup{width:min(40vw,165px)}.brand-location{margin-top:8px}.brand-scroll{margin-top:5px;height:24px}}
+
+/* フッターの漢字ロゴを高解像度素材で表示する。 */
+.footer-logo.footer-brand{display:block;line-height:0;max-width:100%}
+.footer-brand img{display:block;width:230px;max-width:100%;height:auto;mix-blend-mode:screen}
+@media(max-width:700px){.footer-brand img{width:200px}}
