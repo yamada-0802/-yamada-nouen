@@ -45,18 +45,34 @@
 .product-details{padding:4px 6% 28px}
 @media(max-width:700px){.product-copy{padding-top:25px}.product-pair{gap:12px}.product-details{padding-bottom:25px}}
 
-/* 写真背景は農園紹介文の範囲内だけに表示する。 */
-#about{display:block;min-height:0;padding:32px 0;background:#08121b}
-#about .about-copy{width:100%}
-#about h2{margin:0 8% 20px}
-#about .about-intro{position:relative;isolation:isolate;overflow:hidden;margin-bottom:24px;padding:22px 8%;background:#08121b}
-#about .about-intro>p{margin:0;line-height:2.1}
-#about .about-photo{position:absolute;inset:0;z-index:-2;aspect-ratio:auto;border:0;border-radius:0;background:transparent}
-#about .about-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 45%}
-#about .about-intro:before{content:'';position:absolute;inset:0;z-index:-1;background:rgba(8,18,27,.76)}
-#about .about-details{margin:0 8%}
+/* 紹介文はHTML、背景は独立した画像として管理する。 */
+#about{display:block;min-height:0;padding:0;background:#08121b;color:#fff}
+#about .about-scene{position:relative;isolation:isolate;overflow:hidden;min-height:clamp(680px,66.6667vw,1024px);background:linear-gradient(180deg,#08121b,#063b70 45%,#156eab)}
+#about .about-copy{position:relative;z-index:2;width:100%;padding:36px 8% 0}
+#about h2{position:relative;padding-left:24px;font-size:clamp(30px,3.4vw,46px);margin:0 0 20px}
+#about h2:before{content:'';position:absolute;left:2px;top:4px;width:5px;height:1.1em;background:#00a4df;transform:skew(-27deg)}
+#about .about-intro{position:static;isolation:auto;overflow:visible;background:none;margin:0;padding:0 0 0 3%;text-align:left;font-family:'Noto Serif JP','Hiragino Mincho ProN','Yu Mincho',serif;font-size:clamp(17px,1.8vw,24px);line-height:1.75;text-shadow:0 1px 3px rgba(0,20,40,.25)}
+#about .about-intro p{font-size:inherit;line-height:inherit;margin:0 0 .5em}
+#about .about-intro p:last-child{margin-bottom:0}
+#about .about-intro:before{content:none}
+#about .about-photo{position:absolute;inset:0;z-index:0;aspect-ratio:auto;border:0;border-radius:0;background:none;pointer-events:none}
+#about .about-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:left bottom}
+#about .about-scene:after{content:'';position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,#08121b 0%,rgba(8,18,27,.35) 17%,transparent 48%);pointer-events:none}
+#about .about-details{margin:0;padding:20px 8% 28px}
 #about .about-details summary{background:transparent}
-@media(max-width:700px){#about{padding:28px 0}#about h2{margin-left:6%;margin-right:6%}#about .about-details{margin-left:6%;margin-right:6%}#about .about-intro{padding:18px 6%;margin-bottom:20px}#about .about-photo img{object-position:center 47%}}
+#about .about-details>p{max-width:780px;line-height:1.9;margin-top:16px}
+@media(max-width:900px){
+ #about .about-scene{min-height:0;padding-bottom:33.3333vw}
+ #about .about-copy{padding:28px 6% 26px}
+ #about h2{font-size:30px;margin-bottom:20px}
+ #about .about-intro{font-size:17px;line-height:1.85;padding-left:2%}
+ #about .about-intro br{display:initial}
+ #about .about-photo{top:auto;height:66.6667vw;mask-image:linear-gradient(180deg,transparent,#000 25%);-webkit-mask-image:linear-gradient(180deg,transparent,#000 25%)}
+ #about .about-photo img{height:auto;object-fit:contain;object-position:left bottom;top:auto;bottom:0}
+ #about .about-scene:after{background:linear-gradient(180deg,rgba(8,18,27,.30),transparent 55%)}
+ #about .about-details{padding:18px 6% 26px}
+}
+@media(max-width:400px){#about .about-copy{padding-top:24px}#about h2{font-size:28px}#about .about-intro{font-size:15px;line-height:1.9}}
 
 /* 白い商品欄をサイトになじむ紺色の紹介欄へ。 */
 #product{background:#132b3d;color:#f7f7f5;padding:38px 0 30px}
