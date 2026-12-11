@@ -24,8 +24,8 @@
       <h2 id="payment-preview-title" tabindex="-1">ご注文内容</h2>
       <div>
         <div id="order-preview" hidden><p><output id="order-preview-total" aria-live="polite"></output></p></div>
-        <p><button class="action-button" id="open-order-review" type="button" disabled aria-expanded="false" aria-controls="order-preview-breakdown" aria-describedby="payment-preview-status">注文内容を確認</button></p>
-        <div id="order-preview-breakdown" hidden><h3>商品の内訳</h3><ul id="order-preview-items"></ul></div>
+        <p><a class="action-button" id="open-order-review" href="order-review.html" hidden aria-describedby="payment-preview-status" style="display: none">注文内容を確認</a></p>
+        <div id="order-preview-breakdown" hidden><h3>カート内の商品</h3><ul id="order-preview-items"></ul></div>
         <p id="payment-preview-status">商品をカートに入れると、箱数・玉数と合計金額を確認できます。注文は送信されません。</p>
       </div>
     </section>
@@ -49,14 +49,34 @@ const totalOutput = document.getElementById('order-preview-total');
 const cart = new Map();
 const reviewButton = document.getElementById('open-order-review');
 const breakdown = document.getElementById('order-preview-breakdown');
-function setReviewOpen(open) {
-  breakdown.hidden = !open;
-  reviewButton.setAttribute('aria-expanded', String(open));
-  reviewButton.textContent = open ? '内訳を閉じる' : '注文内容を確認';
+
+function cartHash(items) {
+  return '#cart=' + encodeURIComponent(JSON.stringify(items));
 }
-reviewButton.addEventListener('click', () => {
-  if (cart.size) setReviewOpen(breakdown.hidden);
-});
+function readCart(hash) {
+  if (!hash.startsWith('#cart=') || hash.length > 1000) return [];
+  try {
+    const data = JSON.parse(decodeURIComponent(hash.slice(6)));
+    if (!Array.isArray(data) || data.length > 20) return [];
+    const lines = new Map();
+    for (const entry of data) {
+      if (!Array.isArray(entry) || entry.length !== 3) continue;
+      const [id, count, qty] = entry;
+      if (!Number.isInteger(qty) || qty < 1 || qty > 99) continue;
+      const product = farmCatalog.products.find(item => item.id === id);
+      const box = product?.boxes.find(item => item.count === count);
+      if (box) lines.set(id + ':' + count, { product, box, qty });
+    }
+    return [...lines.values()];
+  } catch { return []; }
+}
+function cartData(lines) {
+  return Array.from(lines, ({product, box, qty}) => [product.id, box.count, qty]);
+}
+
+for (const item of readCart(location.hash)) {
+  cart.set(item.product.id + ':' + item.box.count, item);
+}
 function renderOrderPreview() {
   let boxes = 0, melons = 0, total = 0;
   rows.replaceChildren();
@@ -79,8 +99,12 @@ function renderOrderPreview() {
     rows.append(line);
   }
   basket.hidden = boxes === 0;
-  reviewButton.disabled = boxes === 0;
-  if (boxes === 0) setReviewOpen(false);
+  reviewButton.hidden = boxes === 0;
+  reviewButton.style.display = boxes === 0 ? 'none' : '';
+  breakdown.hidden = boxes === 0;
+  const hash = cartHash(cartData(cart.values()));
+  reviewButton.href = 'order-review.html' + hash;
+  if (location.hash.startsWith('#cart=') || cart.size) history.replaceState(null, '', cart.size ? hash : location.pathname + location.search);
   totalOutput.textContent = boxes + '箱・' + melons + '玉 ／ 仮合計 ' + yen.format(total) + '円（税込・送料無料）';
 }
 
@@ -137,6 +161,7 @@ for (const product of farmCatalog.products) {
   });
   products.append(row);
 }
+renderOrderPreview();
 
     }, { once: true });
   </script>
