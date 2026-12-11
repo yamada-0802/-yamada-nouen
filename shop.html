@@ -23,9 +23,10 @@
     <section class="delivery" aria-labelledby="payment-preview-title">
       <h2 id="payment-preview-title" tabindex="-1">ご注文内容</h2>
       <div>
-        <div id="order-preview" hidden><ul id="order-preview-items"></ul><p><output id="order-preview-total" aria-live="polite"></output></p></div>
-        <p><button class="action-button" type="button" disabled aria-describedby="payment-preview-status">決済へ進む</button></p>
-        <p id="payment-preview-status">受付開始前のため、まだ決済できません。</p>
+        <div id="order-preview" hidden><p><output id="order-preview-total" aria-live="polite"></output></p></div>
+        <p><button class="action-button" id="open-order-review" type="button" disabled aria-expanded="false" aria-controls="order-preview-breakdown" aria-describedby="payment-preview-status">注文内容を確認</button></p>
+        <div id="order-preview-breakdown" hidden><h3>商品の内訳</h3><ul id="order-preview-items"></ul></div>
+        <p id="payment-preview-status">商品をカートに入れると、箱数・玉数と合計金額を確認できます。注文は送信されません。</p>
       </div>
     </section>
     <section class="delivery" aria-labelledby="delivery-title">
@@ -46,6 +47,16 @@ const basket = document.getElementById('order-preview');
 const rows = document.getElementById('order-preview-items');
 const totalOutput = document.getElementById('order-preview-total');
 const cart = new Map();
+const reviewButton = document.getElementById('open-order-review');
+const breakdown = document.getElementById('order-preview-breakdown');
+function setReviewOpen(open) {
+  breakdown.hidden = !open;
+  reviewButton.setAttribute('aria-expanded', String(open));
+  reviewButton.textContent = open ? '内訳を閉じる' : '注文内容を確認';
+}
+reviewButton.addEventListener('click', () => {
+  if (cart.size) setReviewOpen(breakdown.hidden);
+});
 function renderOrderPreview() {
   let boxes = 0, melons = 0, total = 0;
   rows.replaceChildren();
@@ -68,6 +79,8 @@ function renderOrderPreview() {
     rows.append(line);
   }
   basket.hidden = boxes === 0;
+  reviewButton.disabled = boxes === 0;
+  if (boxes === 0) setReviewOpen(false);
   totalOutput.textContent = boxes + '箱・' + melons + '玉 ／ 仮合計 ' + yen.format(total) + '円（税込・送料無料）';
 }
 
