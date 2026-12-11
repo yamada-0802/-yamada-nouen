@@ -31,7 +31,7 @@
 .product-pair img{display:block;width:100%;height:auto}
 .product-pair figcaption{text-align:center;margin-top:8px;font-size:14px;color:#101518}
 .info{background-image:url('../assets/images/farm-watermelon-rows.webp');background-position:center 42%}
-.info.photo-background:before{background:rgba(8,18,27,.78)}
+#info.photo-background:before{background:rgba(8,18,27,.59)}
 @media(max-width:700px){.product-pair{aspect-ratio:auto;min-height:0;padding:20px 6%;gap:12px}.info{background-position:center 35%}}
 
 /* 商品紹介は見出し・説明、写真、詳細リンクの順に統一。 */
