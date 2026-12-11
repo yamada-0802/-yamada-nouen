@@ -25,8 +25,8 @@
       <div>
         <div id="order-preview" hidden><p><output id="order-preview-total" aria-live="polite"></output></p></div>
         <p><a class="action-button" id="open-order-review" href="order-review.html" hidden aria-describedby="payment-preview-status" style="display: none">注文内容を確認</a></p>
-        <div id="order-preview-breakdown" hidden><h3>カート内の商品</h3><ul id="order-preview-items"></ul></div>
-        <p id="payment-preview-status">商品をカートに入れると、箱数・玉数と合計金額を確認できます。注文は送信されません。</p>
+        <div id="order-preview-breakdown" hidden><h3>選択した商品</h3><ul id="order-preview-items"></ul></div>
+        <p id="payment-preview-status">箱数を変えると合計に反映されます。</p>
       </div>
     </section>
     <section class="delivery" aria-labelledby="delivery-title">
@@ -91,6 +91,7 @@ function renderOrderPreview() {
     remove.textContent = '削除';
     remove.setAttribute('aria-label', item.product.name + ' ' + item.box.count + '玉入りを削除');
     remove.addEventListener('click', () => {
+      document.getElementById('qty-' + item.product.id + '-' + item.box.count).value = '0';
       cart.delete(key);
       renderOrderPreview();
       document.getElementById('payment-preview-title').focus();
@@ -98,9 +99,10 @@ function renderOrderPreview() {
     line.append(remove);
     rows.append(line);
   }
-  basket.hidden = boxes === 0;
-  reviewButton.hidden = boxes === 0;
-  reviewButton.style.display = boxes === 0 ? 'none' : '';
+  basket.hidden = false;
+  const canReview = boxes > 0 && !products.querySelector('input:invalid');
+  reviewButton.hidden = !canReview;
+  reviewButton.style.display = !canReview ? 'none' : '';
   breakdown.hidden = boxes === 0;
   const hash = cartHash(cartData(cart.values()));
   reviewButton.href = 'order-review.html' + hash;
@@ -118,47 +120,29 @@ for (const product of farmCatalog.products) {
     <div class="product-order">
       <h2 id="${product.id}">${product.name}<small>（${product.flesh}）</small></h2>
       <p>${product.description}</p>
-      <fieldset><legend>箱の内容</legend><div class="pack-options"></div></fieldset>
-      <p class="unit-price" aria-live="polite"></p>
-      <div class="order-line">
-        <label>数量（箱）<input type="number" min="1" max="99" step="1" required value="1" inputmode="numeric"></label>
-        <button class="action-button" type="button">カートに入れる</button>
-      </div>
-      <p class="form-status" role="status"></p>
+      <fieldset><legend>ご希望の箱数（税込・送料込み）</legend><div class="box-quantities"></div></fieldset>
     </div>`;
-  const price = row.querySelector('.unit-price');
-  const status = row.querySelector('.form-status');
-  for (const [index, box] of product.boxes.entries()) {
-    const label = document.createElement('label');
-    label.innerHTML = `<input type="radio" name="pack-${product.id}" value="${box.count}">
-      <span>${box.count}玉入り<strong>${yen.format(box.price)}円</strong></span>`;
-    const radio = label.querySelector('input');
-    function showPrice() {
-      price.textContent = `1箱 ${yen.format(box.price)}円（税込）${farmCatalog.shipping.included ? '・送料無料' : ''}`;
-      status.textContent = '';
-    }
-    if (index === 0) {
-      radio.checked = true;
-      showPrice();
-    }
-    radio.addEventListener('change', showPrice);
-    row.querySelector('.pack-options').append(label);
+  for (const box of product.boxes) {
+    const key = product.id + ':' + box.count;
+    const line = document.createElement('p');
+    line.className = 'order-line';
+    line.innerHTML = `<label>${box.count}玉入り　${yen.format(box.price)}円
+      <input id="qty-${product.id}-${box.count}" type="number" min="0" max="99" step="1" inputmode="numeric"
+        aria-label="${product.name} ${box.count}玉入りの箱数">箱</label>`;
+    const quantity = line.querySelector('input');
+    quantity.value = cart.get(key)?.qty ?? 0;
+    quantity.addEventListener('input', () => {
+      const qty = quantity.valueAsNumber;
+      if (quantity.validity.valid && qty > 0) cart.set(key, { product, box, qty });
+      else cart.delete(key);
+      renderOrderPreview();
+    });
+    quantity.addEventListener('blur', () => {
+      if (!quantity.validity.valid) quantity.reportValidity();
+      else if (quantity.value === '') quantity.value = '0';
+    });
+    row.querySelector('.box-quantities').append(line);
   }
-  row.querySelector('button').addEventListener('click', () => {
-    const quantity = row.querySelector('input[type=number]');
-    if (!quantity.reportValidity()) return;
-    const pack = Number(row.querySelector('input[type="radio"]:checked').value);
-    const box = product.boxes.find(item => item.count === pack);
-    const key = product.id + ':' + pack;
-    const qty = (cart.get(key)?.qty ?? 0) + Number(quantity.value);
-    if (!box || !Number.isSafeInteger(qty) || qty < 1 || qty > 99) {
-      status.textContent = '同じ品種・箱の組み合わせは99箱までです。';
-      return;
-    }
-    cart.set(key, { product, box, qty });
-    renderOrderPreview();
-    status.textContent = '確認用カートに追加しました。注文は送信されていません。';
-  });
   products.append(row);
 }
 renderOrderPreview();
