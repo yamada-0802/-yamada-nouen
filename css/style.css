@@ -31,7 +31,6 @@
 .product-pair img{display:block;width:100%;height:auto}
 .product-pair figcaption{text-align:center;margin-top:8px;font-size:14px;color:#101518}
 .info{background-image:url('../assets/images/farm-watermelon-rows.webp');background-position:center 42%}
-#info.photo-background:before{background:rgba(8,18,27,.59)}
 @media(max-width:700px){.product-pair{aspect-ratio:auto;min-height:0;padding:20px 6%;gap:12px}.info{background-position:center 35%}}
 
 /* 商品紹介は見出し・説明、写真、詳細リンクの順に統一。 */
@@ -115,3 +114,71 @@
 .footer-logo.footer-brand{display:block;line-height:0;max-width:100%}
 .footer-brand img{display:block;width:230px;max-width:100%;height:auto;mix-blend-mode:screen}
 @media(max-width:700px){.footer-brand img{width:200px}}
+
+/* 農園情報：文字の後ろから畑の右端に向かって陰影を薄くする。 */
+#info {
+  padding: clamp(32px, 5vw, 76px) 6%;
+  color: #fff;
+  background-position: center 48%;
+}
+#info::before {
+  background: linear-gradient(90deg, rgb(6 20 23 / 80%), rgb(6 20 23 / 64%) 44%, rgb(6 20 23 / 54%) 75%, rgb(6 20 23 / 12%));
+}
+#info h2 {
+  margin: 0 0 .5em;
+  padding-left: .85em;
+  font-size: clamp(30px, 4.2vw, 62px);
+}
+#info h2::before {
+  content: "";
+  position: absolute;
+  top: .17em;
+  left: .17em;
+  width: .14em;
+  height: 1.03em;
+  background: var(--blue);
+  transform: skew(-27deg);
+}
+#info .info-grid {
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  gap: clamp(24px, 5vw, 80px);
+  align-items: center;
+  text-shadow: 0 1px 3px rgb(0 0 0 / 55%);
+}
+#info dl {
+  display: block;
+  font-size: clamp(16px, 1.65vw, 24px);
+  line-height: 1.55;
+}
+#info dl > div {
+  display: grid;
+  grid-template-columns: 4.7em minmax(0, 1fr);
+  align-items: center;
+  padding: .5em 0;
+  border-bottom: 1px solid rgb(255 255 255 / 55%);
+}
+#info dd {
+  position: relative;
+  padding-left: 1.25em;
+}
+#info dd::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 50%;
+  height: 1em;
+  border-left: 1px solid currentColor;
+  transform: translateY(-50%);
+}
+#info .message {
+  border-left: 3px solid var(--blue);
+  padding: .12em 0 .12em .9em;
+  font-size: clamp(22px, 2.2vw, 34px);
+  line-height: 1.65;
+}
+@media (max-width: 700px) {
+  #info { background-position: center 42%; }
+  #info .info-grid { grid-template-columns: 1fr; gap: 24px; }
+  #info dl { font-size: clamp(14px, 3.9vw, 18px); }
+  #info .message { font-size: clamp(19px, 4.8vw, 24px); }
+}
