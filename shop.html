@@ -8,9 +8,10 @@
   <title>商品一覧 | 山田農園</title>
   <link rel="icon" href="assets/icons/favicon-yamada-48.png">
   <link rel="stylesheet" href="css/style.css">
-  <link rel="stylesheet" href="css/store.css">
+  <link rel="stylesheet" href="css/store.css?v=box-stepper">
 <script defer src="js/menu.js"></script>
   <script defer src="data/catalog.js"></script>
+  <script defer src="js/shop.js?v=box-stepper"></script>
 </head>
 <body>
   <a class="skip" href="#main">本文へ</a>
@@ -37,133 +38,5 @@
     </section>
   </main>
   <footer><a href="index.html">山田農園 ホームへ</a><small>© 2026 山田農園 All rights reserved.</small></footer>
-  <script>
-    document.addEventListener("DOMContentLoaded", () => {
-const yen = new Intl.NumberFormat('ja-JP');
-const products = document.getElementById('products');
-
-
-const basket = document.getElementById('order-preview');
-const rows = document.getElementById('order-preview-items');
-const totalOutput = document.getElementById('order-preview-total');
-const cart = new Map();
-const reviewButton = document.getElementById('open-order-review');
-const breakdown = document.getElementById('order-preview-breakdown');
-
-function cartHash(items) {
-  return '#cart=' + encodeURIComponent(JSON.stringify(items));
-}
-function readCart(hash) {
-  if (!hash.startsWith('#cart=') || hash.length > 1000) return [];
-  try {
-    const data = JSON.parse(decodeURIComponent(hash.slice(6)));
-    if (!Array.isArray(data) || data.length > 20) return [];
-    const lines = new Map();
-    for (const entry of data) {
-      if (!Array.isArray(entry) || entry.length !== 3) continue;
-      const [id, count, qty] = entry;
-      if (!Number.isInteger(qty) || qty < 1 || qty > 99) continue;
-      const product = farmCatalog.products.find(item => item.id === id);
-      const box = product?.boxes.find(item => item.count === count);
-      if (box) lines.set(id + ':' + count, { product, box, qty });
-    }
-    return [...lines.values()];
-  } catch { return []; }
-}
-function cartData(lines) {
-  return Array.from(lines, ({product, box, qty}) => [product.id, box.count, qty]);
-}
-
-for (const item of readCart(location.hash)) {
-  cart.set(item.product.id + ':' + item.box.count, item);
-}
-function renderOrderPreview() {
-  let boxes = 0, melons = 0, total = 0;
-  rows.replaceChildren();
-  for (const [key, item] of cart) {
-    boxes += item.qty;
-    melons += item.qty * item.box.count;
-    total += item.qty * item.box.price;
-    const line = document.createElement('li');
-    line.textContent = item.product.name + ' ' + item.box.count + '玉入り × ' + item.qty + '箱　' + yen.format(item.qty * item.box.price) + '円 ';
-    const remove = document.createElement('button');
-    remove.type = 'button';
-    remove.textContent = '削除';
-    remove.setAttribute('aria-label', item.product.name + ' ' + item.box.count + '玉入りを削除');
-    remove.addEventListener('click', () => {
-      cart.delete(key);
-      renderOrderPreview();
-      document.getElementById('payment-preview-title').focus();
-    });
-    line.append(remove);
-    rows.append(line);
-  }
-  basket.hidden = boxes === 0;
-  reviewButton.hidden = boxes === 0;
-  reviewButton.style.display = boxes === 0 ? 'none' : '';
-  breakdown.hidden = boxes === 0;
-  const hash = cartHash(cartData(cart.values()));
-  reviewButton.href = 'order-review.html' + hash;
-  if (location.hash.startsWith('#cart=') || cart.size) history.replaceState(null, '', cart.size ? hash : location.pathname + location.search);
-  totalOutput.textContent = boxes + '箱・' + melons + '玉 ／ 仮合計 ' + yen.format(total) + '円（税込・送料無料）';
-}
-
-for (const product of farmCatalog.products) {
-  const row = document.createElement('section');
-  row.className = 'store-product';
-  row.setAttribute('aria-labelledby', product.id);
-  // All catalog fields come from the bundled farm catalog.
-  row.innerHTML = `
-    <img class="store-photo" src="${product.image}" alt="${product.name}の${product.flesh}の断面">
-    <div class="product-order">
-      <h2 id="${product.id}">${product.name}<small>（${product.flesh}）</small></h2>
-      <p>${product.description}</p>
-      <fieldset><legend>箱の内容</legend><div class="pack-options"></div></fieldset>
-      <p class="unit-price" aria-live="polite"></p>
-      <div class="order-line">
-        <label>数量（箱）<input type="number" min="1" max="99" step="1" required value="1" inputmode="numeric"></label>
-        <button class="action-button" type="button">カートに入れる</button>
-      </div>
-      <p class="form-status" role="status"></p>
-    </div>`;
-  const price = row.querySelector('.unit-price');
-  const status = row.querySelector('.form-status');
-  for (const [index, box] of product.boxes.entries()) {
-    const label = document.createElement('label');
-    label.innerHTML = `<input type="radio" name="pack-${product.id}" value="${box.count}">
-      <span>${box.count}玉入り<strong>${yen.format(box.price)}円</strong></span>`;
-    const radio = label.querySelector('input');
-    function showPrice() {
-      price.textContent = `1箱 ${yen.format(box.price)}円（税込）${farmCatalog.shipping.included ? '・送料無料' : ''}`;
-      status.textContent = '';
-    }
-    if (index === 0) {
-      radio.checked = true;
-      showPrice();
-    }
-    radio.addEventListener('change', showPrice);
-    row.querySelector('.pack-options').append(label);
-  }
-  row.querySelector('button').addEventListener('click', () => {
-    const quantity = row.querySelector('input[type=number]');
-    if (!quantity.reportValidity()) return;
-    const pack = Number(row.querySelector('input[type="radio"]:checked').value);
-    const box = product.boxes.find(item => item.count === pack);
-    const key = product.id + ':' + pack;
-    const qty = (cart.get(key)?.qty ?? 0) + Number(quantity.value);
-    if (!box || !Number.isSafeInteger(qty) || qty < 1 || qty > 99) {
-      status.textContent = '同じ品種・箱の組み合わせは99箱までです。';
-      return;
-    }
-    cart.set(key, { product, box, qty });
-    renderOrderPreview();
-    status.textContent = '確認用カートに追加しました。注文は送信されていません。';
-  });
-  products.append(row);
-}
-renderOrderPreview();
-
-    }, { once: true });
-  </script>
 </body>
 </html>
