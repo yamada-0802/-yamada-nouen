@@ -112,17 +112,18 @@
     position: relative;
     min-height: 0;
     padding: 22px 6% 25px;
-    color: #132d3b;
-    background: #fbf7ed;
+    color: #fffaf2;
+    background:
+      radial-gradient(ellipse 76% 44% at 65% 44%, #4b9c924d, transparent),
+      linear-gradient(180deg, #08121b, #1d4052 26%, #244e5c 47%, #162f3e 75%, var(--navy));
   }
   #product .product-copy { text-align: left; padding: 0 0 17px; }
   #product h2 { font-size: clamp(19px, 5.4vw, 23px); margin: 0; padding-right: 4.7em; }
-  #product h2::before { background: #b63838; }
   #product .eyebrow, #product .product-link { display: none; }
   #product .product-copy > p:last-child { text-align: center; font-size: 14px; line-height: 1.65; margin-top: 12px; }
   #product .product-pair { padding: 0; gap: 10px; max-width: 470px; }
-  #product .product-pair figure { --fruit: #a12e34; }
-  #product .product-pair figure + figure { --fruit: #926009; }
+  #product .product-pair figure { --fruit: #ffa6a2; }
+  #product .product-pair figure + figure { --fruit: #ffda80; }
   #product .product-pair img {
     width: min(87%, 155px);
     aspect-ratio: 1;
@@ -130,12 +131,12 @@
     object-fit: cover;
     object-position: 50% 21%;
     border-radius: 50%;
-    border: 3px solid #fff;
-    box-shadow: 0 3px 10px #39270021;
+    border: 2px solid #fff8e9a6;
+    box-shadow: 0 5px 14px #03152147;
     filter: none;
   }
   #product .product-pair figure + figure img { object-position: 50% 54%; }
-  #product .product-pair figcaption { color: #132d3b; margin-top: 10px; text-align: center; line-height: 1.4; }
+  #product .product-pair figcaption { color: #fffaf2; margin-top: 10px; text-align: center; line-height: 1.4; }
   #product .product-type {
     display: flex;
     align-items: center;
@@ -152,8 +153,8 @@
     opacity: .5;
   }
   #product .product-pair h3 { margin: 0; font-size: clamp(17px, 4.9vw, 22px); }
-  #product .product-pair figcaption p { margin-top: 3px; font-size: 12px; line-height: 1.55; color: #495b5a; word-break: keep-all; overflow-wrap: anywhere; }
-  #product .product-message { margin: 14px 0 0; padding-top: 12px; font-size: 16px; border-color: #d8cdbb; }
+  #product .product-pair figcaption p { margin-top: 3px; font-size: 12px; line-height: 1.55; color: #d5e4e6; word-break: keep-all; overflow-wrap: anywhere; }
+  #product .product-message { margin: 14px 0 0; padding-top: 12px; font-size: 16px; border-color: #648692; }
   #product .product-details { padding: 0; }
   #product summary {
     position: absolute;
@@ -169,7 +170,7 @@
     min-height: 44px;
     border: 0;
     font-size: 13px;
-    color: #355764;
+    color: #d1e6eb;
   }
   #product details:not([open]) .product-more, #product details[open] .product-close { display: inline; }
   #product summary::after {
