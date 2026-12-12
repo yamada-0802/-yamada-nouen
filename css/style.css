@@ -9,7 +9,7 @@
 .gallery-pages button{width:11px;height:11px;border:0;border-radius:50%;background:#808b94;padding:0;cursor:pointer;position:relative}
 .gallery-pages button:before{content:'';position:absolute;inset:-8px}
 .gallery-pages button[aria-current=true]{background:var(--blue)}
-@media(max-width:700px){.about h2,.gallery-section h2,.info h2,.bottom h2{border:0;padding-left:19px;position:relative}.about h2:before,.gallery-section h2:before,.info h2:before,.bottom h2:before{content:'';width:4px;height:1.1em;background:var(--blue);transform:skew(-27deg);position:absolute;left:2px;top:4px}}
+@media(max-width:700px){.about h2,#product h2,.gallery-section h2,.info h2,.bottom h2{border:0;padding-left:19px;position:relative}.about h2:before,#product h2:before,.gallery-section h2:before,.info h2:before,.bottom h2:before{content:'';width:4px;height:1.1em;background:var(--blue);transform:skew(-27deg);position:absolute;left:2px;top:4px}}
 
 /* 既存写真をヒーロー内だけの背景として表示する。文字設定は維持。 */
 .hero{height:clamp(560px,56.328125vw,810px);display:grid;padding-bottom:32px;background-image:url('../assets/images/mountains-watermelon.webp');background-position:center;background-size:cover;isolation:isolate}
@@ -22,10 +22,9 @@
 #gallery-list figure{width:100%;min-width:0;align-self:start}
 #gallery-list img{display:block;width:100%;height:auto}
 @media (max-width: 700px) {
-  #gallery { padding-block: 22px; }
-  #gallery h2 { font-size: 22px; margin-bottom: 7px; }
-  #gallery > p { font-size: 14px; line-height: 1.6; margin-bottom: 12px; word-break: keep-all; overflow-wrap: anywhere; }
-  #gallery-status:empty { display: none; }
+  #gallery { padding-block: 16px; }
+  #gallery h2 { font-size: clamp(19px, 5.1vw, 22px); margin: 0 0 12px; }
+  #gallery .gallery-intro, #gallery-status:empty { display: none; }
   #gallery-list {
     display: flex;
     gap: 9px;
@@ -34,7 +33,7 @@
     padding-bottom: 0;
   }
   #gallery-list figure { flex: 0 0 calc((100% - 18px) / 3); width: auto; }
-  #gallery-list img { aspect-ratio: 4 / 5; object-fit: cover; border-radius: 5px; }
+  #gallery-list img { aspect-ratio: 4 / 3; object-fit: cover; object-position: center 8%; border-radius: 3px; }
   #gallery-list figcaption { margin-top: 5px; font-size: clamp(12px, 3.3vw, 14px); line-height: 1.5; }
 
   /* 3枚ずつ表示するため、最後の2枚はスクロールの先頭にならない。 */
@@ -107,20 +106,51 @@
 #product .product-details{padding:20px 6% 0;text-align:center}
 #product summary{background:transparent;color:#f7f7f5;border-color:#7593a5}
 #product .product-details details>p{max-width:640px;margin:12px auto 0;text-align:left}
+#product .product-more, #product .product-close { display: none; }
 @media (max-width: 700px) {
-  #product { padding-block: 20px; min-height: 0; }
-  #product .product-copy { padding-bottom: 13px; }
-  #product .eyebrow { font-size: 10px; margin-bottom: 4px; }
-  #product h2 { font-size: 23px; margin-bottom: 8px; }
-  #product .product-copy > p:last-child { font-size: 14px; line-height: 1.6; }
-  #product .product-pair { gap: 12px; max-width: 470px; }
-  #product .product-pair img { width: min(100%, 31vw, 144px); margin-inline: auto; }
-  #product .product-pair figcaption { margin-top: 7px; text-align: center; }
+  #product { position: relative; min-height: 0; padding: 16px 6%; }
+  #product .product-copy { text-align: left; padding: 0 0 12px; }
+  #product h2 { font-size: clamp(19px, 5.1vw, 22px); margin: 0; padding-right: 4.7em; }
+  #product .eyebrow, #product .product-link { display: none; }
+  #product .product-copy > p:last-child { text-align: center; font-size: 14px; line-height: 1.65; margin-top: 12px; }
+  #product .product-pair { padding: 0; gap: 12px; max-width: 470px; }
+  #product .product-pair img { width: min(100%, 30vw, 148px); margin-inline: auto; border-radius: 3px; }
+  #product .product-pair figcaption { margin-top: 6px; text-align: center; line-height: 1.4; }
   #product .product-type { display: inline; font-size: 12px; margin-right: 6px; }
-  #product .product-pair h3 { display: inline-block; margin: 0; font-size: clamp(16px, 4.4vw, 19px); }
-  #product .product-pair figcaption p { font-size: 12px; line-height: 1.5; word-break: keep-all; overflow-wrap: anywhere; }
-  #product .product-message { margin-top: 14px; padding-top: 10px; font-size: 16px; }
-  #product .product-details { padding-top: 10px; }
+  #product .product-pair h3 { display: inline-block; margin: 0; font-size: clamp(15px, 4.3vw, 19px); }
+  #product .product-pair figcaption p { margin-top: 4px; font-size: 12px; line-height: 1.5; word-break: keep-all; overflow-wrap: anywhere; }
+  #product .product-message { margin: 14px 0 0; padding-top: 12px; font-size: 16px; }
+  #product .product-details { padding: 0; }
+  #product summary {
+    position: absolute;
+    top: 8px;
+    right: 6%;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    min-width: 84px;
+    gap: 8px;
+    padding: 0;
+    margin: 0;
+    min-height: 44px;
+    border: 0;
+    font-size: 13px;
+    color: #c5e0ed;
+  }
+  #product details:not([open]) .product-more, #product details[open] .product-close { display: inline; }
+  #product summary::after {
+    content: "";
+    width: 7px;
+    height: 7px;
+    margin: 0 2px 4px 0;
+    border: solid currentColor;
+    border-width: 0 1px 1px 0;
+    transform: rotate(45deg);
+  }
+  #product details[open] summary::after { transform: rotate(225deg); margin-block: 4px 0; }
+  #product:has(details:not([open])) .product-copy p,
+  #product:has(details:not([open])) .product-pair figcaption p,
+  #product:has(details:not([open])) .product-message { display: none; }
 }
 
 /* 提供ロゴを元の形のまま、紺色のページに合わせて表示。 */
