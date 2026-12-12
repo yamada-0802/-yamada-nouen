@@ -68,19 +68,25 @@ function renderOrderPreview() {
 }
 
 function boxIllustration(count) {
-  const centers = count === 1 ? [30] : [20, 40];
-  const melons = centers.map(x => `
-    <g transform="translate(${x} 23)">
-      <circle r="10" fill="#78a945"/>
-      <path d="M-2-9Q-9 0-2 9M2-9Q9 0 2 9M0-10V10" fill="none" stroke="#326231" stroke-width="1.8"/>
+  // The single melon fills the centre; pairs sit shoulder to shoulder.
+  const fruit = count === 1
+    ? [[39, 30, 1.33]]
+    : [[24, 31, 1], [53, 30, 1]];
+  const melons = fruit.map(([x, y, scale]) => `
+    <g transform="translate(${x} ${y}) scale(${scale})">
+      <ellipse rx="15" ry="16" fill="#78aa42"/>
+      <path d="M-3-15C-13-8-15 3-10 12M0-15C-6-6-7 6-4 15M3-15C8-7 9 4 6 14M6-14C15-7 15 2 13 8"
+        fill="none" stroke="#356332" stroke-width="2.4" stroke-linecap="round"/>
+      <path d="M0-15q-1-3 2-4" fill="none" stroke="#677e39" stroke-width="2"/>
     </g>`).join('');
-  return `<svg viewBox="0 0 60 46" class="box-art" aria-hidden="true">
-    <path fill="#967043" d="M4 19 10 5h46l-5 14v20H4z"/>
-    <path fill="#67492f" d="M8 19h44v16H8z"/>
+  return `<svg viewBox="0 0 80 64" class="box-art" aria-hidden="true">
+    <path d="M4 30 15 6 76 6 72 34Z" fill="#9c754a"/>
+    <path d="m15 6 61 0-3 6-61 0z" fill="#d1a773"/>
+    <path d="m7 30 7-15 57-1-4 20z" fill="#6f5236"/>
     ${melons}
-    <path fill="#e1ba7d" d="M3 23h47v20H3z"/>
-    <path fill="#b98e56" d="m50 23 7-8v20l-7 8z"/>
-    <path fill="#f2d5a1" d="m3 23 4-5h46l-3 5z"/>
+    <path d="M4 32h65v28H4z" fill="#dfb982"/>
+    <path d="m69 32 8-14v29l-8 13z" fill="#b48a57"/>
+    <path d="M4 32h65v2H4z" fill="#efd2a4"/>
   </svg>`;
 }
 
