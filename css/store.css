@@ -152,7 +152,7 @@
   }
   .delivery { grid-template-columns: minmax(0, 1fr); gap: 16px; }
   .store-product {
-    grid-template-columns: clamp(84px, 28vw, 132px) minmax(0, 1fr);
+    grid-template-columns: min(42vw, 190px) minmax(0, 1fr);
     gap: 0 14px;
     padding: 20px 0;
   }
@@ -165,11 +165,11 @@
   .product-order h2 {
     grid-column: 2;
     align-self: end;
-    font-size: clamp(18px, 5.6vw, 24px);
+    font-size: clamp(17px, 5.2vw, 24px);
     letter-spacing: .06em;
     margin-bottom: 6px;
   }
-  .product-order h2 small { font-size: .8125rem; letter-spacing: normal; white-space: nowrap; }
+  .product-order h2 small { display: block; margin: 3px 0 0 -.5em; font-size: .8125rem; letter-spacing: normal; white-space: nowrap; }
   .product-order h2 + p {
     grid-column: 2;
     align-self: start;
@@ -186,4 +186,12 @@
     word-break: keep-all;
     overflow-wrap: anywhere;
   }
+}
+
+/* 縦の表示領域が狭いときも、数量ボタンの大きさを維持する。 */
+@media (max-width: 700px) and (max-height: 560px) {
+  .store-product { padding: 8px 0; }
+  .product-order h2 + p { font-size: 14px; line-height: 1.5; }
+  .pack-prices { margin-block: 6px; }
+  .selection-total { padding-block: 6px; margin-top: 6px; }
 }
