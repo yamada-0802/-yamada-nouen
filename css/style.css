@@ -21,7 +21,25 @@
 #gallery-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));overflow:visible;scroll-snap-type:none}
 #gallery-list figure{width:100%;min-width:0;align-self:start}
 #gallery-list img{display:block;width:100%;height:auto}
-@media(max-width:700px){#gallery-list{display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x proximity}#gallery-list figure{flex:0 0 76%;width:auto;scroll-snap-align:start}}
+@media (max-width: 700px) {
+  #gallery { padding-block: 22px; }
+  #gallery h2 { font-size: 22px; margin-bottom: 7px; }
+  #gallery > p { font-size: 14px; line-height: 1.6; margin-bottom: 12px; word-break: keep-all; overflow-wrap: anywhere; }
+  #gallery-status:empty { display: none; }
+  #gallery-list {
+    display: flex;
+    gap: 9px;
+    overflow-x: auto;
+    scroll-snap-type: x proximity;
+    padding-bottom: 0;
+  }
+  #gallery-list figure { flex: 0 0 calc((100% - 18px) / 3); width: auto; }
+  #gallery-list img { aspect-ratio: 4 / 5; object-fit: cover; border-radius: 5px; }
+  #gallery-list figcaption { margin-top: 5px; font-size: clamp(12px, 3.3vw, 14px); line-height: 1.5; }
+
+  /* 3枚ずつ表示するため、最後の2枚はスクロールの先頭にならない。 */
+  #gallery-pages button:nth-last-child(-n + 2) { display: none; }
+}
 
 /* 実物写真の自然な比率を保ち、赤肉と黄肉を横に並べる。 */
 .about-photo{aspect-ratio:auto}
@@ -89,7 +107,21 @@
 #product .product-details{padding:20px 6% 0;text-align:center}
 #product summary{background:transparent;color:#f7f7f5;border-color:#7593a5}
 #product .product-details details>p{max-width:640px;margin:12px auto 0;text-align:left}
-@media(max-width:700px){#product{padding-top:30px;padding-bottom:28px}#product .product-copy{padding-bottom:22px}#product .product-pair{gap:14px}#product .product-pair figcaption p{font-size:12px}#product .product-type{font-size:12px}#product .product-message{font-size:17px;margin-top:24px;padding-top:18px}}
+@media (max-width: 700px) {
+  #product { padding-block: 20px; min-height: 0; }
+  #product .product-copy { padding-bottom: 13px; }
+  #product .eyebrow { font-size: 10px; margin-bottom: 4px; }
+  #product h2 { font-size: 23px; margin-bottom: 8px; }
+  #product .product-copy > p:last-child { font-size: 14px; line-height: 1.6; }
+  #product .product-pair { gap: 12px; max-width: 470px; }
+  #product .product-pair img { width: min(100%, 31vw, 144px); margin-inline: auto; }
+  #product .product-pair figcaption { margin-top: 7px; text-align: center; }
+  #product .product-type { display: inline; font-size: 12px; margin-right: 6px; }
+  #product .product-pair h3 { display: inline-block; margin: 0; font-size: clamp(16px, 4.4vw, 19px); }
+  #product .product-pair figcaption p { font-size: 12px; line-height: 1.5; word-break: keep-all; overflow-wrap: anywhere; }
+  #product .product-message { margin-top: 14px; padding-top: 10px; font-size: 16px; }
+  #product .product-details { padding-top: 10px; }
+}
 
 /* 提供ロゴを元の形のまま、紺色のページに合わせて表示。 */
 .brand-header{display:block;line-height:0;flex-shrink:0}
