@@ -1,70 +1,27 @@
-const yen = new Intl.NumberFormat('ja-JP');
 const products = document.getElementById('products');
-
-
 const basket = document.getElementById('order-preview');
 const rows = document.getElementById('order-preview-items');
 const totalOutput = document.getElementById('order-preview-total');
-const cart = new Map();
+const cart = readCart(location.hash);
 const reviewButton = document.getElementById('open-order-review');
 const breakdown = document.getElementById('order-preview-breakdown');
 
-function cartHash(items) {
-  return '#cart=' + encodeURIComponent(JSON.stringify(items));
-}
-function readCart(hash) {
-  if (!hash.startsWith('#cart=') || hash.length > 1000) return [];
-  try {
-    const data = JSON.parse(decodeURIComponent(hash.slice(6)));
-    if (!Array.isArray(data) || data.length > 20) return [];
-    const lines = new Map();
-    for (const entry of data) {
-      if (!Array.isArray(entry) || entry.length !== 3) continue;
-      const [id, count, qty] = entry;
-      if (!Number.isInteger(qty) || qty < 1 || qty > 99) continue;
-      const product = farmCatalog.products.find(item => item.id === id);
-      const box = product?.boxes.find(item => item.count === count);
-      if (box) lines.set(id + ':' + count, { product, box, qty });
-    }
-    return [...lines.values()];
-  } catch { return []; }
-}
-function cartData(lines) {
-  return Array.from(lines, ({product, box, qty}) => [product.id, box.count, qty]);
-}
-
-for (const item of readCart(location.hash)) {
-  cart.set(item.product.id + ':' + item.box.count, item);
-}
 function renderOrderPreview() {
-  let boxes = 0, melons = 0, total = 0;
-  rows.replaceChildren();
-  for (const [key, item] of cart) {
-    boxes += item.qty;
-    melons += item.qty * item.box.count;
-    total += item.qty * item.box.price;
-    const line = document.createElement('li');
-    line.textContent = item.product.name + ' ' + item.box.count + '玉入り × ' + item.qty + '箱　' + yen.format(item.qty * item.box.price) + '円 ';
-    const remove = document.createElement('button');
-    remove.type = 'button';
-    remove.textContent = '削除';
-    remove.setAttribute('aria-label', item.product.name + ' ' + item.box.count + '玉入りを削除');
-    remove.addEventListener('click', () => {
-      cart.delete(key);
-      renderOrderPreview();
-      document.getElementById('payment-preview-title').focus();
-    });
-    line.append(remove);
-    rows.append(line);
-  }
-  basket.hidden = boxes === 0;
-  reviewButton.hidden = boxes === 0;
-  reviewButton.style.display = boxes === 0 ? 'none' : '';
-  breakdown.hidden = boxes === 0;
-  const hash = cartHash(cartData(cart.values()));
+  renderCart(cart, rows, totalOutput, key => {
+    cart.delete(key);
+    renderOrderPreview();
+    document.getElementById('payment-preview-title').focus();
+  });
+
+  const empty = cart.size === 0;
+  basket.hidden = empty;
+  reviewButton.hidden = empty;
+  breakdown.hidden = empty;
+  const hash = cartHash(cart);
   reviewButton.href = 'order-review.html' + hash;
-  if (location.hash.startsWith('#cart=') || cart.size) history.replaceState(null, '', cart.size ? hash : location.pathname + location.search);
-  totalOutput.textContent = boxes + '箱・' + melons + '玉 ／ 仮合計 ' + yen.format(total) + '円（税込・送料無料）';
+  if (!empty || location.hash.startsWith('#cart=')) {
+    history.replaceState(null, '', empty ? location.pathname + location.search : hash);
+  }
 }
 
 function boxIllustration(count) {
@@ -134,7 +91,7 @@ for (const product of farmCatalog.products) {
     const selection = { box, qty: 0, key: product.id + ':' + box.count, pack };
     for (const [selector, delta] of [['.minus', -1], ['.plus', 1]]) {
       pack.querySelector(selector).addEventListener('click', () => {
-        selection.qty = Math.max(0, Math.min(99, selection.qty + delta));
+        selection.qty = Math.max(0, Math.min(maxBoxQuantity, selection.qty + delta));
         status.textContent = '';
         updateSelection();
       });
@@ -148,7 +105,7 @@ for (const product of farmCatalog.products) {
     for (const {box, qty, pack} of selections) {
       pack.querySelector('.box-value').textContent = qty + '箱';
       pack.querySelector('.minus').disabled = qty === 0;
-      pack.querySelector('.plus').disabled = qty === 99;
+      pack.querySelector('.plus').disabled = qty === maxBoxQuantity;
       melons += qty * box.count;
       total += qty * box.price;
     }
@@ -160,8 +117,8 @@ for (const product of farmCatalog.products) {
   add.addEventListener('click', () => {
     const pending = selections.filter(item => item.qty > 0);
     if (!pending.length) return;
-    if (pending.some(item => item.qty + (cart.get(item.key)?.qty ?? 0) > 99)) {
-      status.textContent = '同じ品種・箱の組み合わせは99箱までです。';
+    if (pending.some(item => item.qty + (cart.get(item.key)?.qty ?? 0) > maxBoxQuantity)) {
+      status.textContent = '同じ品種・箱の組み合わせは' + maxBoxQuantity + '箱までです。';
       return;
     }
     for (const item of pending) {

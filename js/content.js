@@ -5,10 +5,17 @@ export async function readData(name) {
   if (!response.ok) throw new Error(`${name}: HTTP ${response.status}`);
   return response.json();
 }
+
+export function photoUrl(path) {
+  if (typeof path !== 'string' || path.split('/').includes('..')) return null;
+  if (!/^assets\/[A-Za-z0-9_./-]+\.(?:jpe?g|png|webp|avif)$/i.test(path)) return null;
+  return new URL(path, root).href;
+}
+
 export function galleryEntries(value) {
   if (!Array.isArray(value)) throw new Error('gallery.json は配列にしてください');
   return value.map((entry, index) => {
-    if (!entry || typeof entry.path !== 'string' || !/^assets\/gallery\/[A-Za-z0-9_./-]+\.(?:jpe?g|png|webp|avif)$/i.test(entry.path) || entry.path.split('/').includes('..')) {
+    if (!photoUrl(entry?.path) || !/^assets\/gallery\/.+\./i.test(entry.path)) {
       throw new Error(`写真 ${index + 1}: assets/gallery/ 内の画像パスを指定してください`);
     }
     if (typeof entry.alt !== 'string' || !entry.alt.trim() || typeof entry.caption !== 'string' || !Number.isFinite(entry.order)) {
@@ -18,6 +25,7 @@ export function galleryEntries(value) {
     return {...entry};
   }).sort((a, b) => a.order - b.order);
 }
+
 export function renderGallery(container, entries) {
   const fragment = document.createDocumentFragment();
   for (const entry of galleryEntries(entries)) {
@@ -38,6 +46,7 @@ export function renderGallery(container, entries) {
   }
   container.replaceChildren(fragment);
 }
+
 export function publicLink(value) {
   if (typeof value !== 'string' || !value.trim()) return null;
   try {

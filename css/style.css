@@ -1,286 +1,154 @@
-:root{color-scheme:dark;--navy:#08121b;--muted:#b9c5ce;--blue:#00a4df}*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:20px}body{margin:0;background:var(--navy);color:#f7f7f5;font-family:'Noto Sans JP','Hiragino Kaku Gothic ProN',sans-serif;font-size:16px;line-height:1.8}h1,h2,.logo,.location,.tagline,.message,.footer-logo{font-family:'Noto Serif JP','Hiragino Mincho ProN','Yu Mincho',serif;font-weight:400}h2{font-size:30px;letter-spacing:.1em;line-height:1.4;margin:0 0 16px}p{margin:0 0 16px}a{color:inherit;text-decoration:none}a:hover{text-decoration:underline}button,summary,a{-webkit-tap-highlight-color:transparent}a:focus-visible,button:focus-visible,summary:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--blue);outline-offset:5px}[hidden]{display:none!important}.skip{position:absolute;top:-100px;left:20px;z-index:20;background:#fff;color:#000;padding:12px}.skip:focus{top:10px}.header{display:flex;align-items:center;justify-content:space-between;padding:12px 5.4%;min-height:88px;background:#080e14;gap:25px}.logo{font-size:34px;letter-spacing:.18em;line-height:1.2;white-space:nowrap}.logo small{display:block;font-size:11px;letter-spacing:.3em;text-align:center;margin-top:6px}nav{display:flex;gap:30px;font-size:15px;align-items:center}.menu-toggle{display:none}.hero{height:450px;position:relative;display:grid;place-items:start center;text-align:center;padding:32px 20px}.photo-background{background-color:#183047;background-size:cover;background-position:center;position:relative}.photo-background:before{content:'';position:absolute;inset:0;background:#07121b26;pointer-events:none}.photo-status{position:absolute;bottom:10px;right:16px;font-size:13px;color:#c8d3df;border:1px solid #72889d;padding:2px 12px;z-index:1}.hero-copy{position:relative;z-index:1}.location{font-size:25px;letter-spacing:.2em;display:flex;align-items:center;gap:25px;justify-content:center;margin:0 0 8px}.location:before,.location:after{content:'';width:90px;height:1px;background:#e8edf0}.hero h1{font-size:86px;letter-spacing:.23em;line-height:1.25;margin:0 0 0 .23em}.english{font-family:serif;letter-spacing:.4em;font-size:24px;margin:0 0 10px}.tagline{font-size:25px;letter-spacing:.14em}.section{padding:32px 8%}.about{display:grid;grid-template-columns:1fr 1.15fr;gap:55px;align-items:start;min-height:365px}.about p{font-size:16px}.photo-slot{display:grid;place-items:center;color:#b7c6d2;background:#172b3b;border:1px solid #365061;overflow:hidden}.photo-slot img{display:block;width:100%;height:100%;object-fit:cover}.about-photo{aspect-ratio:2.12}.product{display:grid;grid-template-columns:42.5% 57.5%;background:#f7f7f7;color:#101518;min-height:360px}.product-photo{min-height:360px;background:#e7e9e8;color:#54636e;border-color:#c9d0d4}.product-copy{padding:40px 8%}.product h2{font-size:42px;margin-bottom:18px}.eyebrow{font-size:14px;letter-spacing:.1em;color:#72777c;margin-bottom:0}.button,summary{display:inline-block;border:1px solid #c7d0d6;padding:9px 26px;line-height:1.6;font-size:15px;cursor:pointer}summary{background:#09131a;color:#fff;list-style:none}summary::-webkit-details-marker{display:none}details[open] summary{margin-bottom:15px}.gallery-section{padding:26px 6%}.gallery-section>p{margin-bottom:16px}.gallery-admin{display:flex;gap:20px;align-items:center;flex-wrap:wrap;margin-bottom:20px}.gallery-admin>a:last-child{font-size:13px;text-decoration:underline}.gallery{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x proximity;padding-bottom:12px}.gallery figure{margin:0;flex:0 0 calc((100% - 54px)/4);min-width:0;scroll-snap-align:start}.gallery img{width:100%;height:auto;display:block;border-radius:8px}.gallery figcaption{text-align:center;margin-top:7px}.empty-photo{aspect-ratio:1.7;background:#172b3b;border:1px solid #365061;display:grid;place-items:center;color:var(--muted);font-size:14px}.info{padding-top:25px;padding-bottom:35px;background-color:#193248;min-height:245px}.info-grid{display:grid;grid-template-columns:1.2fr 1fr;gap:50px;position:relative}.info h2{position:relative}.info dl{display:grid;grid-template-columns:115px 1fr;gap:6px 15px;margin:0}.info dd{margin:0}.message{font-size:23px;border-left:1px solid #c4ced7;padding-left:70px;margin:0;align-self:center}.bottom{display:grid;grid-template-columns:1fr 1.2fr .7fr;gap:45px;padding-top:30px;padding-bottom:32px}.bottom h2{font-size:23px}.bottom p{font-size:14px}.socials{display:flex;justify-content:center;gap:25px;border-left:1px solid #40505c;padding-left:30px}.socials h3{font-family:serif;font-size:18px;font-weight:400;margin:0 0 20px}.socials>div+div{border-left:1px solid #55616c;padding-left:25px}.status{color:var(--muted);font-size:14px}.news-item time{display:block;font-size:13px}.news-item p{white-space:pre-line}footer{margin:0 2%;padding:25px 3.5%;border-top:1px solid #3e4a55;display:flex;justify-content:space-between;align-items:center;gap:20px}.footer-logo{font-size:25px;letter-spacing:.12em}.footer-logo small{font-size:10px;letter-spacing:.3em;margin-left:16px}footer>small{font-size:12px}
-@media(max-width:1000px){nav{gap:16px;font-size:13px}.header{padding-left:4%;padding-right:4%}.logo{font-size:29px}.section{padding-left:5%;padding-right:5%}.about{gap:25px}.bottom{gap:24px}.message{padding-left:30px}.socials{padding-left:20px;gap:15px}}
-@media(max-width:700px){body{font-size:15px}.header{min-height:74px;padding:10px 6%;position:relative;z-index:5}.logo{font-size:29px}.menu-toggle{display:flex;flex-direction:column;gap:6px;padding:10px;background:none;border:0;color:#fff;cursor:pointer}.menu-toggle span{display:block;width:29px;height:2px;background:currentColor}.header nav{display:none;position:absolute;left:0;right:0;top:100%;padding:15px 6%;background:#09141e;box-shadow:0 10px 20px #0008}.header nav.open{display:flex;flex-direction:column;align-items:stretch;gap:0}.header nav a{padding:12px;font-size:16px}.hero{height:285px;padding:27px 12px}.location{font-size:17px;gap:12px;letter-spacing:.1em}.location:before,.location:after{width:34px}.hero h1{font-size:49px;letter-spacing:.15em}.english{font-size:15px;letter-spacing:.35em;margin-top:3px}.tagline{font-size:16px;letter-spacing:.02em;margin-top:9px}.photo-status{font-size:11px}.section{padding:28px 6%}h2{font-size:25px}.about{display:flex;flex-direction:column;gap:16px;align-items:stretch}.about p{font-size:15px}.about br{display:none}.about-photo{border-radius:10px;aspect-ratio:2}.product{grid-template-columns:1fr}.product-photo{min-height:0;aspect-ratio:1.65}.product-copy{padding:25px 6%}.product h2{font-size:34px}.product-copy p{font-size:15px}.gallery-admin{gap:12px}.button,summary{padding:10px 16px;font-size:14px}.gallery{gap:14px}.gallery figure{flex-basis:76%}.gallery-section h2,.info h2,.bottom h2{border-left:4px solid var(--blue);padding-left:13px}.info-grid{grid-template-columns:1fr;gap:22px}.info dl{grid-template-columns:80px 1fr;gap:8px;font-size:14px}.message{font-size:19px;padding-left:20px}.bottom{grid-template-columns:1fr;gap:28px}.socials{justify-content:flex-start;padding-left:0;border-left:0;gap:28px}.socials>div+div{padding-left:28px}.socials h3{margin-bottom:10px}footer{padding:24px 4%;flex-direction:column;align-items:flex-start}.footer-logo{font-size:25px}.footer-logo small{font-size:9px;margin-left:8px}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-
-.about-details summary{background:transparent}
-.about-details p{margin-top:12px}
-.gallery-pages{display:flex;justify-content:center;gap:9px;margin-top:10px}
-.gallery-pages button{width:11px;height:11px;border:0;border-radius:50%;background:#808b94;padding:0;cursor:pointer;position:relative}
-.gallery-pages button:before{content:'';position:absolute;inset:-8px}
-.gallery-pages button[aria-current=true]{background:var(--blue)}
-@media(max-width:700px){.about h2,#product h2,.gallery-section h2,.info h2,.bottom h2{border:0;padding-left:19px;position:relative}.about h2:before,#product h2:before,.gallery-section h2:before,.info h2:before,.bottom h2:before{content:'';width:4px;height:1.1em;background:var(--blue);transform:skew(-27deg);position:absolute;left:2px;top:4px}}
-
-/* 既存写真をヒーロー内だけの背景として表示する。文字設定は維持。 */
-.hero{height:clamp(560px,56.328125vw,810px);display:grid;padding-bottom:32px;background-image:url('../assets/images/mountains-watermelon.webp');background-position:center;background-size:cover;isolation:isolate}
-.hero .hero-copy{min-height:0}
-.hero.photo-background:before{inset:0;height:auto;background:linear-gradient(180deg,rgba(4,18,30,.30),rgba(4,18,30,.16) 55%,rgba(4,18,30,.06))}
-@media(max-width:700px){.hero{height:clamp(350px,90vw,480px);padding-bottom:27px;background-position:right center}}
-
-/* 作業・生育状況の写真だけをPC3列・スマホ横スクロールにする。 */
-#gallery-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));overflow:visible;scroll-snap-type:none}
-#gallery-list figure{width:100%;min-width:0;align-self:start}
-#gallery-list img{display:block;width:100%;height:auto}
-@media (max-width: 700px) {
-  /* 写真列と見出しを、前後の二つの欄で同じ幅に揃える。 */
-  #gallery, #product {
-    --section-inset: max(5%, calc((100% - 430px) / 2));
-    --heading-size: clamp(19px, 5.4vw, 23px);
-    --heading-gap: 14px;
-  }
-  #gallery { padding: 20px var(--section-inset) 26px; }
-  #gallery h2 { font-size: var(--heading-size); margin: 0 0 var(--heading-gap); }
-  #gallery .gallery-intro, #gallery-status:empty { display: none; }
-  #gallery-list {
-    display: flex;
-    gap: 9px;
-    overflow-x: auto;
-    scroll-snap-type: x proximity;
-    padding-bottom: 0;
-  }
-  #gallery-list figure { flex: 0 0 calc((100% - 18px) / 3); width: auto; }
-  #gallery-list img { aspect-ratio: 4 / 5; object-fit: cover; border-radius: 5px; }
-  #gallery-list figcaption { margin-top: 9px; font-size: clamp(13px, 3.7vw, 16px); line-height: 1.5; }
-
-  /* 3枚ずつ表示するため、最後の2枚はスクロールの先頭にならない。 */
-  #gallery-pages button:nth-last-child(-n + 2) { display: none; }
+:root {
+  --mincho: 'Noto Serif JP', 'Hiragino Mincho ProN', 'Yu Mincho', serif;
+  color-scheme: dark;
+  --navy: #08121b;
+  --muted: #b9c5ce;
+  --blue: #00a4df;
 }
-
-/* 実物写真の自然な比率を保ち、赤肉と黄肉を横に並べる。 */
-.about-photo{aspect-ratio:auto}
-.about-photo img{height:auto;object-fit:contain}
-.product-pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-content:center;align-items:start;gap:12px;padding:20px;min-width:0}
-.product-pair figure{margin:0;min-width:0}
-.product-pair img{display:block;width:100%;height:auto}
-.product-pair figcaption{text-align:center;margin-top:8px;font-size:14px;color:#101518}
-.info{background-image:url('../assets/images/farm-watermelon-rows.webp');background-position:center 42%}
-@media(max-width:700px){.product-pair{aspect-ratio:auto;min-height:0;padding:20px 6%;gap:12px}.info{background-position:center 35%}}
-
-/* 商品紹介は見出し・説明、写真、詳細リンクの順に統一。 */
-.product{display:block;background:#fff}
-.product-copy{padding:30px 6% 16px}
-.product-copy p:last-child{margin-bottom:0}
-.product-pair{background:#fff;padding:0 6% 12px;gap:16px;max-width:1040px;margin:0 auto}
-.product-pair img{aspect-ratio:1;object-fit:contain;background:#fff;filter:brightness(1.06) saturate(1.15) contrast(1.03)}
-.product-pair figure:nth-child(2) img{filter:brightness(1.05) saturate(1.24) contrast(1.03)}
-.product-pair figcaption{text-align:left;margin-top:6px}
-.product-details{padding:4px 6% 28px}
-@media(max-width:700px){.product-copy{padding-top:25px}.product-pair{gap:12px}.product-details{padding-bottom:25px}}
-
-/* 紹介文はHTML、背景は独立した画像として管理する。 */
-#about{display:block;min-height:0;padding:0;background:#08121b;color:#fff}
-#about .about-scene{position:relative;isolation:isolate;overflow:hidden;min-height:clamp(680px,66.6667vw,1024px);background:linear-gradient(180deg,#08121b,#063b70 45%,#156eab)}
-#about .about-copy{position:relative;z-index:2;width:100%;padding:36px 8% 0}
-#about h2{position:relative;padding-left:24px;font-size:clamp(30px,3.4vw,46px);margin:0 0 20px}
-#about h2:before{content:'';position:absolute;left:2px;top:4px;width:5px;height:1.1em;background:#00a4df;transform:skew(-27deg)}
-#about .about-intro{position:static;isolation:auto;overflow:visible;background:none;margin:0;padding:0 0 0 3%;text-align:left;font-family:'Noto Serif JP','Hiragino Mincho ProN','Yu Mincho',serif;font-size:clamp(17px,1.8vw,24px);line-height:1.75;text-shadow:0 1px 3px rgba(0,20,40,.25)}
-#about .about-intro p{font-size:inherit;line-height:inherit;margin:0 0 .5em}
-#about .about-intro p:last-child{margin-bottom:0}
-#about .about-intro:before{content:none}
-#about .about-photo{position:absolute;inset:0;z-index:0;aspect-ratio:auto;border:0;border-radius:0;background:none;pointer-events:none}
-#about .about-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:left bottom}
-#about .about-scene:after{content:'';position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,#08121b 0%,rgba(8,18,27,.35) 17%,transparent 48%);pointer-events:none}
-#about .about-details{margin:0;padding:20px 8% 28px}
-#about .about-details summary{background:transparent}
-#about .about-details>p{max-width:780px;line-height:1.9;margin-top:16px}
-@media(max-width:900px){
- #about .about-scene{min-height:0;padding-bottom:33.3333vw}
- #about .about-copy{padding:28px 6% 26px}
- #about h2{font-size:30px;margin-bottom:20px}
- #about .about-intro{font-size:17px;line-height:1.85;padding-left:2%}
- #about .about-intro br{display:initial}
- #about .about-photo{top:auto;height:66.6667vw;mask-image:linear-gradient(180deg,transparent,#000 25%);-webkit-mask-image:linear-gradient(180deg,transparent,#000 25%)}
- #about .about-photo img{height:auto;object-fit:contain;object-position:left bottom;top:auto;bottom:0}
- #about .about-scene:after{background:linear-gradient(180deg,rgba(8,18,27,.30),transparent 55%)}
- #about .about-details{padding:18px 6% 26px}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 20px; }
+body {
+  margin: 0;
+  background: var(--navy);
+  color: #f7f7f5;
+  font-family: 'Noto Sans JP', 'Hiragino Kaku Gothic ProN', sans-serif;
+  font-size: 16px;
+  line-height: 1.8;
 }
-@media(max-width:400px){#about .about-copy{padding-top:24px}#about h2{font-size:28px}#about .about-intro{font-size:15px;line-height:1.9}}
-
-/* 白い商品欄をサイトになじむ紺色の紹介欄へ。 */
-#product{background:#132b3d;color:#f7f7f5;padding:38px 0 30px}
-#product .product-copy{text-align:center;padding:0 6% 28px}
-#product .eyebrow{color:#b9d8e8;font-size:12px;letter-spacing:.24em;margin-bottom:12px}
-#product h2{font-size:clamp(27px,3.5vw,42px);margin:0 0 20px}
-#product .product-copy>p:last-child{line-height:2}
-#product .product-pair{background:transparent;max-width:1040px;padding:0 6%;gap:24px}
-#product .product-pair img{aspect-ratio:auto;height:auto;background:transparent}
-#product .product-pair figcaption{color:#f7f7f5;margin-top:12px;text-align:left}
-#product .product-type{display:block;color:#b9d8e8;font-size:14px;margin-bottom:3px}
-#product .product-pair h3{font-family:'Noto Serif JP','Hiragino Mincho ProN','Yu Mincho',serif;font-weight:400;font-size:clamp(19px,2.4vw,29px);line-height:1.5;margin:0 0 7px}
-#product .product-pair figcaption p{color:#e0e8ed;font-size:14px;margin:0;line-height:1.8}
-#product .product-message{font-family:'Noto Serif JP','Hiragino Mincho ProN','Yu Mincho',serif;text-align:center;border-top:1px solid #6f9db5;margin:30px 6% 0;padding-top:20px;font-size:20px;letter-spacing:.06em}
-#product .product-details{padding:20px 6% 0;text-align:center}
-#product summary{background:transparent;color:#f7f7f5;border-color:#7593a5}
-#product .product-details details>p{max-width:640px;margin:12px auto 0;text-align:left}
-#product .product-more, #product .product-close { display: none; }
-@media (max-width: 700px) {
-  #product {
-    position: relative;
-    min-height: 0;
-    padding: 22px var(--section-inset) 18px;
-    color: #fffaf2;
-    background:
-      radial-gradient(ellipse 76% 44% at 65% 44%, #4b9c924d, transparent),
-      linear-gradient(180deg, #08121b, #1d4052 26%, #244e5c 47%, #162f3e 75%, var(--navy));
-  }
-  #product .product-copy { text-align: left; padding: 0 0 var(--heading-gap); }
-  #product h2 { font-size: var(--heading-size); margin: 0; padding-right: 4.7em; }
-  #product .eyebrow, #product .product-link { display: none; }
-  #product .product-copy > p:last-child { text-align: center; font-size: 14px; line-height: 1.65; margin-top: 12px; }
-  #product .product-pair { padding: 0; gap: 10px; max-width: 470px; }
-  #product .product-pair figure { --fruit: #ffa6a2; }
-  #product .product-pair figure + figure { --fruit: #ffda80; }
-  #product .product-pair img {
-    width: calc(83.333% - 3.333px); /* 下段の4:5写真と同じ高さ */
-    aspect-ratio: 1;
-    margin-inline: auto;
-    object-fit: cover;
-    object-position: 50% 21%;
-    border-radius: 50%;
-    border: 2px solid #fff8e9a6;
-    box-shadow: 0 5px 14px #03152147;
-    filter: none;
-  }
-  #product .product-pair figure + figure img { object-position: 50% 54%; }
-  #product .product-pair figcaption { color: #fffaf2; margin-top: 10px; text-align: center; line-height: 1.4; }
-  #product .product-type {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 7px;
-    font-size: 12px;
-    letter-spacing: .12em;
-    color: var(--fruit);
-  }
-  #product .product-type::before, #product .product-type::after {
-    content: "";
-    width: 22px;
-    border-top: 1px solid;
-    opacity: .5;
-  }
-  #product .product-pair h3 { margin: 0; font-size: clamp(17px, 4.9vw, 22px); }
-  #product .product-pair figcaption p { margin-top: 3px; font-size: 12px; line-height: 1.55; color: #d5e4e6; word-break: keep-all; overflow-wrap: anywhere; }
-  #product .product-message { margin: 14px 0 0; padding-top: 12px; font-size: 16px; border-color: #648692; }
-  #product .product-details { padding: 0; }
-  #product summary {
-    position: absolute;
-    top: 15px;
-    right: var(--section-inset);
-    display: flex;
-    align-items: center;
-    justify-content: flex-end;
-    min-width: 84px;
-    gap: 8px;
-    padding: 0;
-    margin: 0;
-    min-height: 44px;
-    border: 0;
-    font-size: 13px;
-    color: #d1e6eb;
-  }
-  #product details:not([open]) .product-more, #product details[open] .product-close { display: inline; }
-  #product summary::after {
-    content: "";
-    width: 7px;
-    height: 7px;
-    margin: 0 2px 4px 0;
-    border: solid currentColor;
-    border-width: 0 1px 1px 0;
-    transform: rotate(45deg);
-  }
-  #product details[open] summary::after { transform: rotate(225deg); margin-block: 4px 0; }
-  #product:has(details:not([open])) .product-copy p,
-  #product:has(details:not([open])) .product-message { display: none; }
+h1, h2 { font-family: var(--mincho); font-weight: 400; }
+h2 { font-size: 30px; letter-spacing: .1em; line-height: 1.4; margin: 0 0 16px; }
+p { margin: 0 0 16px; }
+a { color: inherit; text-decoration: none; }
+a:hover { text-decoration: underline; }
+button, summary, a { -webkit-tap-highlight-color: transparent; }
+a:focus-visible, button:focus-visible, summary:focus-visible, [tabindex]:focus-visible {
+  outline: 3px solid var(--blue);
+  outline-offset: 5px;
 }
-
-/* 提供ロゴを元の形のまま、紺色のページに合わせて表示。 */
-.brand-header{display:block;line-height:0;flex-shrink:0}
-.brand-header img{display:block;width:200px;height:auto;filter:none;mix-blend-mode:screen}
-.hero.hero-brand{height:auto;min-height:0;display:flex;flex-direction:column;align-items:center;padding:23px 6% 26px;background:#08121b;background-image:none;text-align:center}
-.brand-lockup{width:min(100%,360px)}
-.brand-main{display:block;width:100%;height:auto;filter:none;mix-blend-mode:screen}
-.brand-english{display:flex;align-items:center;justify-content:center;gap:18px;font-family:Arial,sans-serif;font-size:clamp(15px,1.8vw,21px);font-weight:600;letter-spacing:.19em;line-height:1.5;margin:8px 0 0;color:#f4f2ea;white-space:nowrap}
-.brand-english:before,.brand-english:after{content:'';display:block;flex:0 1 46px;height:3px;background:#00a4df;border-radius:2px}
-.brand-location{font-family:'Noto Serif JP','Hiragino Mincho ProN','Yu Mincho',serif;font-size:19px;letter-spacing:.16em;line-height:1.8;margin:14px 0 0;color:#f4f2ea}
-.brand-accessible{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip-path:inset(50%);white-space:nowrap!important;border:0!important}
-@media(max-width:1000px){.brand-header img{width:175px}}
-@media(max-width:700px){.brand-header img{width:155px}.hero.hero-brand{padding:14px 10% 16px}.brand-lockup{width:min(46vw,210px)}.brand-english{font-size:13px;gap:8px;letter-spacing:.10em;margin-top:6px}.brand-english:before,.brand-english:after{flex-basis:25px;height:3px}.brand-location{font-size:14px;letter-spacing:.12em;margin-top:10px}}
-
-/* 下の紹介へ自然に案内する小さいスクロールリンク。 */
-.brand-scroll{display:grid;place-items:center;width:44px;height:32px;margin-top:12px;color:#f4f2ea}
-.brand-scroll span{display:block;width:15px;height:15px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:translateY(-4px) rotate(45deg)}
-@media(max-width:700px){.brand-scroll{height:26px;margin-top:8px}.brand-scroll span{width:12px;height:12px}}
-@media(max-width:700px) and (max-height:740px){.hero.hero-brand{padding-top:10px;padding-bottom:12px}.brand-lockup{width:min(40vw,165px)}.brand-location{margin-top:8px}.brand-scroll{margin-top:5px;height:24px}}
-
-/* フッターの漢字ロゴを高解像度素材で表示する。 */
-.footer-logo.footer-brand{display:block;line-height:0;max-width:100%}
-.footer-brand img{display:block;width:230px;max-width:100%;height:auto;mix-blend-mode:screen}
-@media(max-width:700px){.footer-brand img{width:200px}}
-
-/* 農園情報：文字の後ろから畑の右端に向かって陰影を薄くする。 */
-#info {
-  padding: clamp(32px, 5vw, 76px) 6%;
+[hidden] { display: none !important; }
+.skip {
+  position: absolute;
+  top: -100px;
+  left: 20px;
+  z-index: 20;
+  background: #fff;
+  color: #000;
+  padding: 12px;
+}
+.skip:focus { top: 10px; }
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 5.4%;
+  min-height: 88px;
+  background: #080e14;
+  gap: 25px;
+}
+.header nav { display: flex; gap: 30px; font-size: 15px; align-items: center; }
+.menu-toggle { display: none; }
+summary {
+  display: inline-block;
+  border: 1px solid #c7d0d6;
+  padding: 9px 26px;
+  line-height: 1.6;
+  font-size: 15px;
+  cursor: pointer;
+  background: #09131a;
   color: #fff;
-  background-position: center 48%;
+  list-style: none;
 }
-#info::before {
-  background: linear-gradient(90deg, rgb(6 20 23 / 80%), rgb(6 20 23 / 64%) 44%, rgb(6 20 23 / 54%) 75%, rgb(6 20 23 / 12%));
-}
-#info h2 {
-  margin: 0 0 .5em;
-  padding-left: .85em;
-  font-size: clamp(30px, 4.2vw, 62px);
-}
-#info h2::before {
-  content: "";
-  position: absolute;
-  top: .17em;
-  left: .17em;
-  width: .14em;
-  height: 1.03em;
-  background: var(--blue);
-  transform: skew(-27deg);
-}
-#info .info-grid {
-  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
-  gap: clamp(24px, 5vw, 80px);
+summary::-webkit-details-marker { display: none; }
+details[open] summary { margin-bottom: 15px; }
+footer {
+  margin: 0 2%;
+  padding: 25px 3.5%;
+  border-top: 1px solid #3e4a55;
+  display: flex;
+  justify-content: space-between;
   align-items: center;
-  text-shadow: 0 1px 3px rgb(0 0 0 / 55%);
+  gap: 20px;
 }
-#info dl {
-  display: block;
-  font-size: clamp(16px, 1.65vw, 24px);
-  line-height: 1.55;
-}
-#info dl > div {
-  display: grid;
-  grid-template-columns: 4.7em minmax(0, 1fr);
-  align-items: center;
-  padding: .5em 0;
-  border-bottom: 1px solid rgb(255 255 255 / 55%);
-}
-#info dd {
-  position: relative;
-  padding-left: 1.25em;
-}
-#info dd::before {
-  content: "";
-  position: absolute;
-  left: 0;
-  top: 50%;
-  height: 1em;
-  border-left: 1px solid currentColor;
-  transform: translateY(-50%);
-}
-#info .message {
-  border-left: 3px solid var(--blue);
-  padding: .12em 0 .12em .9em;
-  font-size: clamp(22px, 2.2vw, 34px);
-  line-height: 1.65;
+footer > small { font-size: 12px; }
+.brand-header { display: block; line-height: 0; flex-shrink: 0; }
+.brand-header img { display: block; width: 200px; height: auto; mix-blend-mode: screen; }
+
+@media (max-width: 1000px) {
+  .header nav { gap: 16px; font-size: 13px; }
+  .header { padding-left: 4%; padding-right: 4%; }
+  .brand-header img { width: 175px; }
 }
 @media (max-width: 700px) {
-  #info { background-position: center 42%; }
-  #info .info-grid { grid-template-columns: 1fr; gap: 24px; }
-  #info dl { font-size: clamp(14px, 3.9vw, 18px); }
-  #info .message { font-size: clamp(19px, 4.8vw, 24px); }
+  body { font-size: 15px; }
+  .header { min-height: 74px; padding: 10px 6%; position: relative; z-index: 5; }
+  .menu-toggle {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 10px;
+    background: none;
+    border: 0;
+    color: #fff;
+    cursor: pointer;
+  }
+  .menu-toggle span { display: block; width: 29px; height: 2px; background: currentColor; }
+  .header nav {
+    display: none;
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 100%;
+    padding: 15px 6%;
+    background: #09141e;
+    box-shadow: 0 10px 20px #0008;
+  }
+  .header nav.open { display: flex; flex-direction: column; align-items: stretch; gap: 0; }
+  .header nav a { padding: 12px; font-size: 16px; }
+  .brand-header img { width: 155px; }
+  h2 { font-size: 25px; }
+  summary { padding: 10px 16px; font-size: 14px; }
+  footer { padding: 24px 4%; flex-direction: column; align-items: flex-start; }
 }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
+
+.shop-link {
+  display: inline-flex;
+  align-items: center;
+  gap: .45em;
+  min-height: 44px;
+  color: #fff;
+  font: 600 .88rem/1.25 system-ui, sans-serif;
+  letter-spacing: .07em;
+}
+@media (min-width: 701px) {
+  .header nav { margin-left: auto; }
+  .header .shop-link { order: 2; }
+}
+@media (min-width: 701px) and (max-width: 850px) {
+  .header { gap: 12px; padding-inline: 2%; }
+  .header nav { gap: 8px; }
+}
+@media (max-width: 700px) {
+  .header { gap: 8px; }
+  .header .shop-link { margin-left: auto; }
+}
+
+.action-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .6em;
+  padding: .72em 1.3em;
+  min-height: 46px;
+  border: 0;
+  border-radius: 5px;
+  background: #096acb;
+  color: white;
+  font-family: inherit;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+.action-button:hover { background: #075cb3; text-decoration: none; }
