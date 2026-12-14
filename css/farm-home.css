@@ -1,0 +1,164 @@
+/* トップページのショートカット、魚沼産コシヒカリ、農園情報に限定。 */
+.farm-shortcuts {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  align-items: stretch;
+  gap: 0;
+  width: min(92%, 760px);
+  min-height: 92px;
+  margin-inline: auto;
+  padding: 0 0 18px;
+  color: #f7fafb;
+}
+.farm-shortcuts a {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  gap: 6px;
+  min-height: 56px;
+  color: inherit;
+  font: 600 14px/1.32 'Noto Sans JP', 'Hiragino Kaku Gothic ProN', sans-serif;
+  text-align: center;
+  letter-spacing: .02em;
+  text-decoration: none;
+}
+.farm-shortcuts a + a::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 14%;
+  height: 72%;
+  width: 1px;
+  background-color: rgb(143 197 222 / 63%);
+  pointer-events: none;
+}
+.farm-shortcuts svg {
+  width: 46px;
+  height: auto;
+  flex-shrink: 0;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.farm-shortcuts svg:not([stroke-width]) { stroke-width: 1.62 }
+.farm-shortcuts .shop-shortcut span {
+  position: relative;
+  top: .12em;
+  font: 600 1.06em/1.245 Arial, 'Noto Sans JP', sans-serif;
+  letter-spacing: .1em;
+  padding-inline-start: .1em;
+}
+.farm-shortcuts a:hover, .farm-shortcuts a:focus-visible { color: #9ddcf9 }
+.farm-shortcuts a:focus-visible { outline: 2px solid var(--blue); outline-offset: -1px }
+
+@media (max-width: 700px) {
+  .farm-shortcuts {
+    width: 100%;
+    padding: 0 3.2%;
+    min-height: clamp(54px, 16.78vw, 84px);
+    background: linear-gradient(180deg, var(--navy), #071827 70%, var(--navy));
+  }
+  .farm-shortcuts a {
+    min-height: 44px;
+    gap: clamp(3px, .92vw, 6px);
+    font-size: clamp(10.5px, 2.72vw, 14px);
+    letter-spacing: 0;
+  }
+  .farm-shortcuts svg { width: clamp(28px, 8.57vw, 42px) }
+  .farm-shortcuts a + a::before { width: max(.5px, .17vw); top: 20%; height: 60% }
+}
+
+/* スイカ紹介の次に置く。本文はHTML、稲穂は背景。 */
+#rice {
+  display: flex;
+  align-items: center;
+  position: relative;
+  isolation: isolate;
+  padding: clamp(40px, 4vw, 74px) 6%;
+  min-height: clamp(365px, 32.5vw, 610px);
+  background-color: #0b1e2c;
+  color: #fff;
+}
+#rice::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background:
+    linear-gradient(90deg, #081825f5, #081825c7 22%, #0818258c 39%, #08182512 57%, transparent 76%),
+    url('../assets/images/uonuma-koshihikari.webp') center 41% / cover no-repeat;
+}
+#rice .rice-copy { text-shadow: 0 1px 3px #06142666 }
+#rice .eyebrow { color: #b9d8e8; font-size: 12px; letter-spacing: .24em; margin-bottom: 12px }
+#rice h2 { font-size: clamp(27px, 3.5vw, 42px); line-height: 1.4; margin: 0 0 .65em; letter-spacing: .1em }
+#rice .rice-lines {
+  font-family: 'Noto Serif JP', 'Hiragino Mincho ProN', 'Yu Mincho', serif;
+  font-size: clamp(16px, 1.38vw, 22px);
+  line-height: 1.95;
+  letter-spacing: .04em;
+}
+#rice .rice-lines p { margin: 0 }
+#rice .rice-lines p + p { margin-top: .58em }
+
+@media (min-width: 701px) and (max-width: 1050px) {
+  #rice::before {
+    background:
+      linear-gradient(90deg, #081825ed, #081825bf 40%, #08182555 57%, transparent 76%),
+      url('../assets/images/uonuma-koshihikari.webp') left 44% / cover no-repeat;
+  }
+}
+
+/* 既存の農園情報の背景、項目、メッセージ、PCの2列を維持。 */
+#info { padding: clamp(32px, 3.1vw, 56px) 6% }
+#info h2 { font-size: clamp(28px, 2.5vw, 38px); margin: 0 0 .5em }
+#info dl { font-size: clamp(15px, 1.25vw, 19px); line-height: 1.6 }
+#info dl > div { padding: .5em 0 }
+#info .message { font-size: clamp(20px, 1.7vw, 26px); line-height: 1.75 }
+
+@media (max-width: 700px) {
+  #rice, #info {
+    --section-inset: max(5%, calc((100% - 430px) / 2));
+    --heading-size: clamp(19px, 5.4vw, 23px);
+  }
+  #rice {
+    display: block;
+    background: linear-gradient(180deg, var(--navy) 0%, #0e2535 35%, #284b65 72%);
+    padding: 18px var(--section-inset) min(42vw, 219px);
+    min-height: 0;
+  }
+  #rice::before {
+    top: auto;
+    height: min(45vw, 239px);
+    background: url('../assets/images/uonuma-koshihikari.webp') 70% 40% / cover no-repeat;
+    -webkit-mask-image: linear-gradient(to bottom, transparent 1%, #0003 11%, #000d 30%, black 45%);
+    mask-image: linear-gradient(to bottom, transparent 1%, #0003 11%, #000d 30%, black 45%);
+  }
+  #rice .eyebrow { display: none }
+  #rice h2, #info h2 { font-size: var(--heading-size); margin: 0 0 14px; padding-left: 19px; position: relative }
+  #rice h2::before, #info h2::before {
+    content: "";
+    width: 4px;
+    height: 1.1em;
+    background: var(--blue);
+    transform: skew(-27deg);
+    position: absolute;
+    left: 2px;
+    top: 4px;
+  }
+  #rice .rice-lines { font-size: clamp(13px, 3.79vw, 17px); line-height: 1.83; letter-spacing: .015em; padding-left: 3vw }
+  #rice .rice-lines p + p { margin-top: .55em }
+  #info { padding: 22px var(--section-inset) 23px }
+  #info h2 { margin-bottom: 10px }
+  #info .info-grid { gap: 17px }
+  #info dl { font-size: clamp(14px, 3.7vw, 16px); line-height: 1.52 }
+  #info dl > div { padding: .46em 0 }
+  #info .message { font-size: clamp(16px, 4.25vw, 18px); line-height: 1.65; padding: .05em 0 .05em .9em }
+}
+@media (max-width: 350px) {
+  #info dl > div { grid-template-columns: 4.55em minmax(0, 1fr) }
+  #info dd { padding-left: .95em }
+  #rice .rice-lines { letter-spacing: 0 }
+}
