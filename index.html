@@ -33,7 +33,7 @@
     "inLanguage": "ja"
   }
   </script>
-  <link rel="stylesheet" href="css/farm-home.css?v=20261215">
+  <link rel="stylesheet" href="css/farm-home.css?v=20261215-ig">
   <script defer src="js/menu.js?v=20261214"></script>
 </head>
 <body>
@@ -203,12 +203,28 @@
       <section id="contact" aria-label="お問い合わせ"><a class="action-button" href="contact.html"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>お問い合わせフォーム</a>
       </section>
       <section class="socials" aria-label="SNS">
-        <div>
-          <a data-social="instagramUrl" hidden>
-            <h3>Instagram</h3>
-            <span class="status">@niigata.<wbr>yamadanouen</span>
+        <div class="instagram">
+          <a data-social="instagramUrl" aria-label="山田農園のInstagramを開く" hidden>
+            <svg aria-hidden="true" width="44" height="44" viewBox="0 0 48 48">
+              <defs>
+                <radialGradient id="ig-color" cx="25%" cy="105%" r="112%">
+                  <stop stop-color="#ffdc80"/>
+                  <stop offset=".24" stop-color="#ff8a21"/>
+                  <stop offset=".51" stop-color="#ff3040"/>
+                  <stop offset=".74" stop-color="#d3008c"/>
+                  <stop offset="1" stop-color="#7638fa"/>
+                </radialGradient>
+              </defs>
+              <rect width="48" height="48" rx="12" fill="url(#ig-color)"/>
+              <g fill="none" stroke="#fff" stroke-width="3">
+                <rect x="8.5" y="8.5" width="31" height="31" rx="9"/>
+                <circle cx="24" cy="24" r="7.5"/>
+              </g>
+              <circle cx="33.3" cy="14.7" r="2" fill="#fff"/>
+            </svg>
           </a>
-          <div data-social-status="instagramUrl"><h3>Instagram</h3><span class="status">未設定</span></div>
+          <h3>Instagram</h3>
+          <span data-social-status="instagramUrl" class="status">未設定</span>
         </div>
         <div><h3>X</h3><a data-social="xUrl" hidden>X</a><span data-social-status="xUrl" class="status">未設定</span>
         </div>

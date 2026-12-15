@@ -634,7 +634,9 @@
 @media (min-width: 900px) {
   .socials { min-width: max-content; }
 }
-.socials a .status { text-decoration: underline; text-underline-offset: 4px; }
+.instagram { text-align: center; }
+.instagram a { width: fit-content; margin: 0 auto 6px; line-height: 0; border-radius: 11px; }
+.socials .instagram h3 { margin: 0; font: inherit; font-size: 14px; }
 .socials > div + div { flex-shrink: 0; border-left: 1px solid #55616c; padding-left: 25px; }
 .status { color: var(--muted); font-size: 14px; }
 .news-item time { display: block; font-size: 13px; }
