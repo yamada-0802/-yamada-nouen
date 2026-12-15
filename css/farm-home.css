@@ -630,7 +630,12 @@
   padding-left: 30px;
 }
 .socials h3 { font-family: serif; font-size: 18px; font-weight: 400; margin: 0 0 20px; }
-.socials > div + div { border-left: 1px solid #55616c; padding-left: 25px; }
+.socials a { display: block; }
+@media (min-width: 900px) {
+  .socials { min-width: max-content; }
+}
+.socials a .status { text-decoration: underline; text-underline-offset: 4px; }
+.socials > div + div { flex-shrink: 0; border-left: 1px solid #55616c; padding-left: 25px; }
 .status { color: var(--muted); font-size: 14px; }
 .news-item time { display: block; font-size: 13px; }
 .news-item p { white-space: pre-line; }
