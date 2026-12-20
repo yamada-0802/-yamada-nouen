@@ -47,6 +47,15 @@ a:focus-visible, button:focus-visible, summary:focus-visible, [tabindex]:focus-v
 }
 .header nav { display: flex; gap: 30px; font-size: 15px; align-items: center; }
 .menu-toggle { display: none; }
+.shop-link {
+  display: inline-flex;
+  align-items: center;
+  gap: .45em;
+  min-height: 44px;
+  color: #fff;
+  font: 600 .88rem/1.25 system-ui, sans-serif;
+  letter-spacing: .07em;
+}
 summary {
   display: inline-block;
   border: 1px solid #c7d0d6;
@@ -78,9 +87,18 @@ footer > small { font-size: 12px; }
   .header { padding-left: 4%; padding-right: 4%; }
   .brand-header img { width: 175px; }
 }
+@media (min-width: 701px) {
+  .header nav { margin-left: auto; }
+  .header .shop-link { order: 2; }
+}
+@media (min-width: 701px) and (max-width: 850px) {
+  .header { gap: 12px; padding-inline: 2%; }
+  .header nav { gap: 8px; }
+}
 @media (max-width: 700px) {
   body { font-size: 15px; }
-  .header { min-height: 74px; padding: 10px 6%; position: relative; z-index: 5; }
+  .header { min-height: 74px; padding: 10px 6%; gap: 8px; position: relative; z-index: 5; }
+  .header .shop-link { margin-left: auto; }
   .menu-toggle {
     display: flex;
     flex-direction: column;
@@ -111,28 +129,6 @@ footer > small { font-size: 12px; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-}
-
-.shop-link {
-  display: inline-flex;
-  align-items: center;
-  gap: .45em;
-  min-height: 44px;
-  color: #fff;
-  font: 600 .88rem/1.25 system-ui, sans-serif;
-  letter-spacing: .07em;
-}
-@media (min-width: 701px) {
-  .header nav { margin-left: auto; }
-  .header .shop-link { order: 2; }
-}
-@media (min-width: 701px) and (max-width: 850px) {
-  .header { gap: 12px; padding-inline: 2%; }
-  .header nav { gap: 8px; }
-}
-@media (max-width: 700px) {
-  .header { gap: 8px; }
-  .header .shop-link { margin-left: auto; }
 }
 
 .action-button {

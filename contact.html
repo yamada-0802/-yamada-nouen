@@ -2,15 +2,15 @@
 <html lang="ja">
 <head>
   <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; connect-src 'none'">
+  <meta name="referrer" content="no-referrer">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex">
-  <meta http-equiv="Content-Security-Policy" content="form-action https://script.google.com https://script.googleusercontent.com">
   <title>お問い合わせ | 山田農園</title>
   <link rel="icon" href="assets/icons/favicon-yamada-48.png">
-  <link rel="stylesheet" href="css/style.css?v=20261214">
-  <link rel="stylesheet" href="css/store.css?v=contact3">
-  <script defer src="js/menu.js?v=20261214"></script>
-  <script defer src="js/inquiry.js?v=mail1"></script>
+  <link rel="stylesheet" href="css/style.css?v=indigo-1">
+  <link rel="stylesheet" href="css/store.css?v=indigo-1">
+  <script defer src="js/menu.js?v=indigo-1"></script>
 </head>
 <body>
   <a class="skip" href="#main">本文へ</a>
@@ -29,39 +29,14 @@
   </header>
   <main class="inquiry" id="main">
     <h1>お問い合わせ</h1>
-    <p class="inquiry-intro">商品やご注文、農園についてのご質問など、<br>お気軽にお問い合わせください。🌾🍉</p>
-    <form id="inquiry-form" method="post">
-      <p class="required-note"><span class="required-mark">*</span> は必須項目です</p>
-      <input type="hidden" name="website" value="">
-      <label>
-        <span>お名前<span class="required-mark" aria-hidden="true">*</span></span>
-        <input id="sender" name="sender" maxlength="60" type="text" autocomplete="name" required>
-      </label>
-      <label>
-        <span>メールアドレス<span class="required-mark" aria-hidden="true">*</span></span>
-        <input type="email" name="email" maxlength="254" autocomplete="email" required>
-      </label>
-      <label>
-        <span>お問い合わせの種類<span class="required-mark" aria-hidden="true">*</span></span>
-        <select name="topic" required>
-          <option value="">選択してください</option>
-          <option>スイカについて</option><option>お米について</option>
-          <option>お取引・業務用販売</option><option>その他</option>
-        </select>
-      </label>
-      <label>
-        <span>お問い合わせ内容<span class="required-mark" aria-hidden="true">*</span></span>
-        <textarea id="message" name="message" maxlength="1500" rows="6" required></textarea>
-      </label>
-      <button type="submit" disabled class="action-button">
-        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">
-          <path d="M2 11 22 2l-5 19-6-5-3 6-1-8-5-3Z M7 14 22 2"/>
-        </svg>
-        送信する
-      </button>
-      <p class="form-status" role="status">現在、送信を準備中です。</p>
-    </form>
-    <p class="inquiry-privacy">ご入力いただいた情報は、Googleのサービスを通じて山田農園に届き、お問い合わせへの対応に使用します。</p>
+    <p class="inquiry-intro">現在、お問い合わせの受付を休止しています。<br>販売開始のお知らせは、ホームに掲載します。</p>
+    <button type="button" class="action-button" disabled>
+      <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+        <rect x="2" y="5" width="20" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>
+      </svg>
+      メール送信（受付休止中）
+    </button>
+    <p><a class="news-link" href="index.html#news">農園からのお知らせを見る</a></p>
     <div class="inquiry-logo">
       <img src="assets/images/brand-emblem.svg" width="823" height="640" alt="">
       <img src="assets/images/brand-mincho.svg" width="823" height="220" alt="山田農園">

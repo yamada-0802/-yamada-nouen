@@ -1,0 +1,169 @@
+/* 山田農園 商品一覧と内訳 */
+.indigo {
+  --mincho:"Hiragino Mincho ProN","Yu Mincho","Noto Serif JP","Noto Serif CJK JP",serif;
+  --navy:#071929;
+  --cream:#fff8ed;
+  --gold:#ebcc9f;
+  --line:rgba(174,198,212,.48);
+  --blue:#ebcc9f;
+  --ice:#dce8f1;
+  color:var(--cream);
+  background:linear-gradient(130deg,#051321,#0a2034 65%,#102b41);
+  font-family:var(--mincho);
+  font-variant-numeric:tabular-nums;
+  -webkit-text-size-adjust:100%;
+}
+.indigo .sr-only {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;}
+.indigo :is(button,a,summary,label.check) {touch-action:manipulation;}
+.indigo :focus-visible {outline-color:#f6d7a7;outline-offset:3px;}
+.indigo .header {background:none;padding:12px 5%;min-height:68px;margin:auto;max-width:1200px;}
+.indigo .header .brand-header {display:flex;align-items:center;min-height:44px;}
+.indigo .brand-header img {width:clamp(118px,36vw,178px);}
+.indigo .store {padding-block:18px 0;}
+.indigo .store-heading {border-bottom:1px solid var(--line);min-height:52px;padding-bottom:12px;display:flex;align-items:center;}
+.indigo .store-heading h1,.indigo .order-preview h2,.indigo .store .delivery h2,
+.indigo .payment-steps h3 {
+  font-family:var(--mincho);font-weight:500;letter-spacing:.055em;line-height:1.24;
+  padding-left:.58em;border-left:4px solid var(--gold);color:var(--cream);text-align:left;
+}
+.indigo .store-heading h1,.indigo .order-preview h2 {font-size:clamp(24px,6.4vw,34px);}
+.indigo .preview-note {font-size:clamp(12px,3.45vw,15px);margin:10px 0 0;line-height:1.7;color:#e4edf4;word-break:normal;line-break:strict;text-wrap:pretty;}
+.indigo .store-product {border-bottom-color:var(--line);}
+.indigo .store-product h2 {font-size:clamp(23px,3.1vw,34px);letter-spacing:.035em;}
+.indigo .store-product h2 small {display:block;width:max-content;font-size:14px;color:#0e2336;background:#f0d6aa;border-radius:5px;line-height:1.55;letter-spacing:.13em;font-weight:600;margin:9px 0 3px;padding:0 .72em;}
+.indigo .product-order h2 + p {letter-spacing:.025em;line-height:1.72;}
+.indigo .product-order .pack-prices,.indigo .stock-note {margin:13px 0 10px;color:var(--ice);font-size:clamp(13px,3.5vw,15px);align-self:center;line-height:1.5;}
+.indigo .stock-note {text-align:right;color:var(--gold);}
+.indigo .pack-list {gap:0;border-top:1px solid var(--line);}
+.indigo .box-row {
+  grid-template-columns:clamp(68px,26cqi,119px) minmax(0,1fr) 44px minmax(40px,14cqi) 44px;
+  padding:4px 0;gap:clamp(3px,1.4cqi,9px);min-height:clamp(70px,21cqi,94px);
+  border:none;border-radius:0;border-bottom:1px solid var(--line);
+}
+.indigo .box-art {
+  display:block;justify-self:center;width:100%;aspect-ratio:1100/724;
+  background-image:url('../assets/images/harvest-boxes.webp');background-size:197.46% auto;
+  background-position:88.5% center;background-repeat:no-repeat;
+}
+.indigo .fruit-1 {width:65%;aspect-ratio:715/724;background-size:303.78% auto;background-position:4.7% center;}
+.indigo .box-label,.indigo .box-value {font-size:clamp(15px,4.68cqi,20px);line-height:1.48;letter-spacing:.02em;white-space:nowrap;font-weight:500;}
+.indigo .box-label strong {font-weight:600;}
+.indigo .box-value {color:var(--cream);background:transparent;padding:0;}
+.indigo .step,.indigo .line-controls button:not(:last-child) {
+  display:grid;place-items:center;position:relative;isolation:isolate;
+  width:44px;height:44px;padding:0;background:none;border:0;color:var(--cream);
+  font:400 21px/1 sans-serif;cursor:pointer;
+}
+.indigo .step:before,.indigo .line-controls button:not(:last-child):before {
+  content:'';position:absolute;inset:3px;border-radius:50%;
+  background:linear-gradient(120deg,#ffffff10,#99c5de0f);border:1px solid #d1c2ae;z-index:-1;
+}
+.indigo .step:disabled,.indigo .line-controls button:disabled {opacity:.44;cursor:default;}
+.indigo .step:active:enabled:before,.indigo .line-controls button:not(:last-child):active:enabled:before {background:#395979;}
+.indigo .selection-total {border:0;margin:0;justify-content:space-between;font-size:clamp(16px,4.6vw,21px);padding:13px 1%;color:var(--cream);}
+.indigo .selection-total span+span {border:none;padding:0;}
+.indigo .selection-total b {font-size:1.16em;font-weight:600;}
+.indigo .action-button,.indigo .catalog .action-button,.indigo .order-review .action-button {
+  min-height:52px;letter-spacing:.06em;font:500 17px/1.5 var(--mincho);border:1px solid #9eb8ca;
+  color:var(--cream);background:linear-gradient(162deg,#365e78 0%,#234965 48%,#112f48);
+  box-shadow:inset 0 1px 1px #afd0e828;cursor:pointer;border-radius:36px;
+}
+.indigo .catalog .add-boxes:disabled,.indigo .action-button:disabled {opacity:.71;color:#dfe9ec;background:#18344a;border-color:#64849a;cursor:default;}
+.indigo .action-button svg {stroke-width:1.55;color:#f3dfc2;}
+.indigo :is(.back-to-products,.cart-jump,.form-status button,.line-controls button:last-child) {color:var(--gold);min-width:44px;min-height:44px;}
+.indigo .cart-jump {border-color:#a6957d;line-height:1.5;}
+.indigo .order-preview {padding-top:36px;}
+.indigo .cart-lines li {border-color:var(--line);color:var(--cream);}
+.indigo .cart-lines img {border-radius:5px;width:100%;aspect-ratio:1;object-fit:cover;}
+.indigo .cart-lines strong {font:600 17px var(--mincho);}
+.indigo .cart-lines small {font-size:14px;line-height:1.6;color:#e6e7e6;}
+.indigo .line-controls {gap:8px;line-height:1.5;}
+.indigo .cart-total {margin:14px 0 18px;line-height:1.45;color:var(--cream);}
+.indigo .cart-total strong {font-weight:600;}
+.indigo #open-order-review {margin-bottom:8px;}
+.indigo #payment-preview-status {font-size:13px;margin:4px 0;line-height:1.5;}
+.indigo .back-to-products {font-size:14px;}
+.indigo .store .delivery {margin-top:20px;}
+.indigo .store .delivery h2 {font-size:clamp(22px,5.5vw,28px);}
+.indigo .delivery-item {padding-block:14px;}
+.indigo .delivery-item p {text-wrap:pretty;line-height:1.65;}
+.indigo .delivery-item svg {width:64%;max-width:44px;}
+.indigo #review-details {margin:10px 0 16px;}
+.indigo .subtotals {margin:10px 0;font-size:15px;color:var(--cream);}
+.indigo .subtotals div {display:flex;justify-content:space-between;gap:8px;align-items:baseline;margin-block:7px;}
+.indigo .subtotals dd {margin:0;text-align:right;}
+.indigo .subtotals dd span {font-size:12px;color:var(--ice);}
+.indigo #confirmed-total {
+  color:var(--cream);background:linear-gradient(124deg,#36556f,#163147);
+  border-block:1px solid #ffffff35;padding:12px 14px;gap:4px;align-items:center;
+}
+.indigo #confirmed-total span {font-size:15px;}
+.indigo #confirmed-total small {font-size:12px;color:var(--ice);}
+.indigo .payment-steps {border:none;background:none;padding:0;margin:18px 0 12px;}
+.indigo .payment-steps h3,.indigo #final h3 {font-size:19px;margin:20px 0 7px;}
+.indigo .payment-steps p {color:var(--ice);border:0;padding:0;margin:0;font-size:15px;line-height:1.65;}
+.indigo .payment-steps p strong {font-weight:500;color:var(--cream);}
+.indigo .store::after {
+  content:"";display:block;pointer-events:none;
+  width:100vw;height:min(30vw,245px);margin:6px calc(50% - 50vw) 0;
+  background:url('../assets/images/mountains-watermelon.webp') left 12%/137% auto no-repeat,
+             linear-gradient(180deg,#092239 0%,#284b68 48%,#0e2c48 77%,#041321 100%);
+  opacity:.62;
+  background-blend-mode:luminosity;
+  -webkit-mask-image:linear-gradient(transparent,#000a 38%,#0008 69%,transparent 99%);
+  mask-image:linear-gradient(transparent,#000a 38%,#0008 69%,transparent 99%);
+}
+.indigo footer {border-top:1px solid var(--line);margin:0 5%;padding-inline:0;gap:16px;}
+@media(min-width:701px){
+  .indigo .product-order {display:grid;grid-template-columns:auto 1fr;column-gap:6px;}
+  .indigo .product-order > * {grid-column:1/-1;}
+  .indigo .product-order .pack-prices {grid-column:1;}
+  .indigo .product-order .stock-note {grid-column:2;}
+  .indigo .product-order h2 small {display:inline-block;vertical-align:middle;margin:0 0 .3em .75em;}
+  .indigo .store-product {padding-block:36px;}
+  .indigo .catalog .cart-lines li {grid-template-columns:52px minmax(0,1fr) 209px 7em;gap:12px;}
+  .indigo .catalog .line-controls {justify-content:flex-end;}
+}
+@media(max-width:700px){
+  .indigo .store {padding-top:4px;}
+  .indigo .store-product {grid-template-columns:46% minmax(0,1fr);gap:0 5%;padding:18px 0 22px;}
+  .indigo .product-order h2 {font-size:clamp(19px,5.5vw,26px);margin:0 0 6px;}
+  .indigo .product-order h2 small {font-size:13px;margin:6px 0 0;}
+  .indigo .product-order h2 + p {font-size:clamp(14px,3.7vw,17px);word-break:normal;line-height:1.7;}
+  .indigo .store-photo {aspect-ratio:1/1.07;object-fit:cover;}
+  .indigo .product-order .pack-prices {grid-column:1;white-space:nowrap;}
+  .indigo .stock-note {grid-column:2;line-height:1.4;text-wrap:balance;width:max-content;justify-self:end;max-width:58vw;}
+  .indigo .catalog .cart-lines li {grid-template-columns:58px minmax(0,1fr) auto;gap:4px 12px;padding-block:10px;}
+  .indigo .catalog .cart-lines strong {font-size:16px;}
+  .indigo .delivery-item h3 {font-size:17px;}
+  .indigo .delivery-item p {font-size:14px;}
+  .indigo .order-preview h2 {margin-bottom:6px;}
+  .indigo .order-preview h2 {scroll-margin-top:8px;}
+  .indigo .store-heading {min-height:52px;padding-bottom:7px;}
+  .indigo footer {gap:6px;align-items:center;}
+}
+@media(max-width:370px){
+  .indigo .store-heading h1 {font-size:22px;}
+  .indigo .cart-jump {font-size:12px;padding:0 8px;}
+  .indigo .catalog .cart-lines li {grid-template-columns:42px minmax(0,1fr) auto;gap:4px 8px;}
+  .indigo .cart-lines small {font-size:12px;}
+  .indigo .box-label,.indigo .box-value {font-size:14px;}
+  .indigo .stock-note {font-size:12px;}
+  .indigo .cart-total strong {font-size:17px;}
+}
+@media(max-height:680px) and (max-width:400px) {
+  .indigo .store-product {padding:12px 0 16px;}
+  .indigo .header {min-height:56px;padding-block:5px;}
+  .indigo .store-heading {min-height:49px;padding-bottom:4px;}
+  .indigo .preview-note {margin-top:6px;}
+  .indigo .selection-total {padding:7px 0;}
+}
+@media(min-width:701px) and (max-width:850px) {
+  .indigo .header {padding-inline:2%;gap:10px;}
+  .indigo .brand-header img {width:140px;}
+}
+.indigo .order-review {max-width:760px;}
+.indigo #edit-cart {max-width:390px;margin:24px auto 0;}
+.indigo .store-heading {justify-content:space-between;gap:4px;}
+.indigo .header .shop-link {color:var(--gold);}
+.indigo .preview-note {font-family:"Hiragino Kaku Gothic ProN",sans-serif;}

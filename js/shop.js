@@ -2,49 +2,53 @@ const products = document.getElementById('products');
 const basket = document.getElementById('order-preview');
 const rows = document.getElementById('order-preview-items');
 const totalOutput = document.getElementById('order-preview-total');
-const cart = readCart(location.hash);
 const reviewButton = document.getElementById('open-order-review');
-const breakdown = document.getElementById('order-preview-breakdown');
+const jump = document.querySelector('.cart-jump');
+const title = document.getElementById('payment-preview-title');
+const heading = document.querySelector('.store-heading h1');
+const basketStatus = document.getElementById('payment-preview-status');
 
+function viewCart() {
+  title.focus({preventScroll:true});
+  title.scrollIntoView({block:'start'});
+}
+
+jump.addEventListener('click', viewCart);
+document.querySelector('.back-to-products').addEventListener('click', () => {
+  heading.tabIndex = -1;
+  heading.focus({preventScroll:true});
+  heading.scrollIntoView();
+});
+
+const refreshChoices = [];
 function renderOrderPreview() {
-  renderCart(cart, rows, totalOutput, key => {
-    cart.delete(key);
+  const count = renderCart(cart, rows, totalOutput, (key, qty, increase) => {
+    const line = cart.get(key);
+    if (!line || qty > maxBoxQuantity) return;
+    if (qty) line.qty = qty;
+    else cart.delete(key);
     renderOrderPreview();
-    document.getElementById('payment-preview-title').focus();
+    const index = [...cart.keys()].indexOf(key);
+    if (index < 0) {
+      title.focus();
+    } else {
+      const controls = rows.children[index].querySelector('.line-controls');
+      const next = controls.children[increase ? 1 : 0];
+      (next.disabled ? controls.querySelector('button:enabled') : next).focus({preventScroll:true});
+    }
   });
-
-  const empty = cart.size === 0;
-  basket.hidden = empty;
-  reviewButton.hidden = empty;
-  breakdown.hidden = empty;
-  const hash = cartHash(cart);
-  reviewButton.href = 'order-review.html' + hash;
-  if (!empty || location.hash.startsWith('#cart=')) {
-    history.replaceState(null, '', empty ? location.pathname + location.search : hash);
-  }
+  basket.hidden = !count;
+  jump.hidden = !count;
+  document.getElementById('cart-count').textContent = count + '箱';
+  reviewButton.href = 'order-review.html' + saveCart();
+  basketStatus.textContent = count ? '金額の確認のみで、ご注文はできません。'
+    : 'カートは空です。商品ごとに箱数を選んでください。';
+  for (const refresh of refreshChoices) refresh();
+  products.querySelectorAll('.form-status').forEach(el => el.replaceChildren());
 }
 
 function boxIllustration(count) {
-  // The single melon fills the centre; pairs sit shoulder to shoulder.
-  const fruit = count === 1
-    ? [[39, 30, 1.33]]
-    : [[24, 31, 1], [53, 30, 1]];
-  const melons = fruit.map(([x, y, scale]) => `
-    <g transform="translate(${x} ${y}) scale(${scale})">
-      <ellipse rx="15" ry="16" fill="#78aa42"/>
-      <path d="M-3-15C-13-8-15 3-10 12M0-15C-6-6-7 6-4 15M3-15C8-7 9 4 6 14M6-14C15-7 15 2 13 8"
-        fill="none" stroke="#356332" stroke-width="2.4" stroke-linecap="round"/>
-      <path d="M0-15q-1-3 2-4" fill="none" stroke="#677e39" stroke-width="2"/>
-    </g>`).join('');
-  return `<svg viewBox="0 0 80 64" class="box-art" aria-hidden="true">
-    <path d="M4 30 15 6 76 6 72 34Z" fill="#9c754a"/>
-    <path d="m15 6 61 0-3 6-61 0z" fill="#d1a773"/>
-    <path d="m7 30 7-15 57-1-4 20z" fill="#6f5236"/>
-    ${melons}
-    <path d="M4 32h65v28H4z" fill="#dfb982"/>
-    <path d="m69 32 8-14v29l-8 13z" fill="#b48a57"/>
-    <path d="M4 32h65v2H4z" fill="#efd2a4"/>
-  </svg>`;
+  return `<span aria-hidden="true" class="box-art fruit-${count}"></span>`;
 }
 
 for (const product of farmCatalog.products) {
@@ -52,28 +56,30 @@ for (const product of farmCatalog.products) {
   row.className = 'store-product';
   row.setAttribute('aria-labelledby', product.id);
   row.innerHTML = `
-    <img class="store-photo" src="${product.image}" alt="${product.name}の${product.flesh}の断面">
+    <img class="store-photo" alt="">
     <div class="product-order">
-      <h2 id="${product.id}">${product.name}<small>（${product.flesh}）</small></h2>
-      <p>${product.description}</p>
+      <h2><small></small></h2>
+      <p></p>
       <p class="pack-prices"></p>
+      <p class="stock-note" role="status">仮価格</p>
       <div class="pack-list"></div>
       <p class="selection-total" aria-live="polite" aria-atomic="true">
-        <span><svg aria-hidden="true" viewBox="0 0 40 32" width="30" height="24">
-          <g transform="rotate(-30 20 14)">
-            <path fill="#519a50" d="M1 8h38a19 19 0 0 1-38 0"/>
-            <path fill="#dff0b8" d="M3 8h34a17 17 0 0 1-34 0"/>
-            <path fill="#ff535b" d="M5 8h30a15 15 0 0 1-30 0"/>
-            <path fill="#302530" d="M12 12q-2 5 1 4t-1-4m8 2q-3 5 0 5t0-5m8-2q-3 4-1 4t1-4"/>
-          </g></svg> 合計 <b class="melon-count">0</b>玉</span>
-        <span>合計金額：<b class="selected-price">0</b>円（税込）</span>
+        <span>合計 <b class="melon-count">0</b>玉</span>
+        <span><b class="selected-price">0</b>円</span>
       </p>
       <button class="action-button add-boxes" type="button" disabled>カートに入れる</button>
       <p class="form-status" role="status"></p>
     </div>`;
-  row.querySelector('.pack-prices').textContent = product.boxes
-    .map(box => `${box.count}玉 ${yen.format(box.price)}円（税込）`).join('・')
-    + (farmCatalog.shipping.included ? ' ｜ 送料無料' : '');
+  const photo = row.querySelector('.store-photo');
+  photo.src = product.image;
+  photo.alt = product.name + 'の' + product.flesh + 'の断面';
+  const productTitle = row.querySelector('h2');
+  productTitle.id = product.id;
+  productTitle.prepend(product.name);
+  productTitle.querySelector('small').textContent = product.flesh;
+  row.querySelector('.product-order > p').textContent = product.id === 'red'
+    ? 'みずみずしい甘さと、シャリッとした食感。' : product.description;
+  row.querySelector('.pack-prices').textContent = farmCatalog.shipping.included ? '税込・送料込み' : '税込';
   const add = row.querySelector('.add-boxes');
   add.prepend(document.querySelector('.shop-link svg').cloneNode(true));
   const status = row.querySelector('.form-status');
@@ -84,14 +90,25 @@ for (const product of farmCatalog.products) {
     const name = product.name + ' ' + box.count + '玉入り';
     pack.setAttribute('aria-label', name);
     pack.innerHTML = `${boxIllustration(box.count)}
-      <span class="box-label">${box.count}玉入り<strong>${yen.format(box.price)}円</strong></span>
-      <button class="step minus" type="button" aria-label="${name}を1箱減らす">−</button>
+      <span class="box-label"><strong></strong></span>
+      <button class="step minus" type="button">−</button>
       <span class="box-value"></span>
-      <button class="step plus" type="button" aria-label="${name}を1箱増やす">＋</button>`;
-    const selection = { box, qty: 0, key: product.id + ':' + box.count, pack };
-    for (const [selector, delta] of [['.minus', -1], ['.plus', 1]]) {
-      pack.querySelector(selector).addEventListener('click', () => {
+      <button class="step plus" type="button">＋</button>`;
+    pack.querySelector('.box-label').prepend(box.count + '玉入り');
+    pack.querySelector('strong').textContent = yen.format(box.price) + '円';
+    const minus = pack.querySelector('.minus');
+    const plus = pack.querySelector('.plus');
+    const value = pack.querySelector('.box-value');
+    const key = product.id + ':' + box.count;
+    const selection = { box, qty: unaddedBoxes.get(key) || 0, key, minus, plus, value };
+    for (const [button, delta, action] of [[minus, -1, '減らす'], [plus, 1, '増やす']]) {
+      button.setAttribute('aria-label', name + 'を1箱' + action);
+      button.addEventListener('click', () => {
+        if (delta > 0 && plus.disabled) return;
         selection.qty = Math.max(0, Math.min(maxBoxQuantity, selection.qty + delta));
+        if (selection.qty) unaddedBoxes.set(key, selection.qty);
+        else unaddedBoxes.delete(key);
+        savePending();
         status.textContent = '';
         updateSelection();
       });
@@ -101,36 +118,53 @@ for (const product of farmCatalog.products) {
   });
 
   function updateSelection() {
+    let overflow = false;
     let melons = 0, total = 0;
-    for (const {box, qty, pack} of selections) {
-      pack.querySelector('.box-value').textContent = qty + '箱';
-      pack.querySelector('.minus').disabled = qty === 0;
-      pack.querySelector('.plus').disabled = qty === maxBoxQuantity;
+    for (const {box, qty, value, minus, plus} of selections) {
+      value.textContent = qty + '箱';
+      minus.disabled = qty === 0;
+      const inCart = cart.get(product.id + ':' + box.count)?.qty ?? 0;
+      plus.disabled = qty + inCart >= maxBoxQuantity;
+      if (qty + inCart > maxBoxQuantity) overflow = true;
       melons += qty * box.count;
       total += qty * box.price;
     }
     row.querySelector('.melon-count').textContent = melons;
     row.querySelector('.selected-price').textContent = yen.format(total);
-    add.disabled = melons === 0;
+    row.querySelector('.stock-note').textContent = overflow ? '箱数を減らしてください' : '仮価格';
+    add.disabled = melons === 0 || overflow;
   }
 
   add.addEventListener('click', () => {
-    const pending = selections.filter(item => item.qty > 0);
+    const pending = selections.filter(item => item.qty > 0).map(item => ({
+      item, qty: item.qty + (cart.get(item.key)?.qty ?? 0)
+    }));
     if (!pending.length) return;
-    if (pending.some(item => item.qty + (cart.get(item.key)?.qty ?? 0) > maxBoxQuantity)) {
+    if (pending.some(({ qty }) => qty > maxBoxQuantity)) {
       status.textContent = '同じ品種・箱の組み合わせは' + maxBoxQuantity + '箱までです。';
       return;
     }
-    for (const item of pending) {
-      const qty = item.qty + (cart.get(item.key)?.qty ?? 0);
+    for (const {item, qty} of pending) {
       cart.set(item.key, { product, box: item.box, qty });
+      unaddedBoxes.delete(item.key);
       item.qty = 0;
     }
-    updateSelection();
+    savePending();
     renderOrderPreview();
-    status.textContent = '確認用カートに追加しました。注文は送信されていません。';
+    const view = document.createElement('button');
+    view.type = 'button';
+    view.textContent = 'カートを見る';
+    view.addEventListener('click', viewCart);
+    status.replaceChildren('追加しました。', view);
   });
-  updateSelection();
+  refreshChoices.push(updateSelection);
   products.append(row);
 }
 renderOrderPreview();
+
+const shopUrl = new URL(location.href);
+if (shopUrl.searchParams.get('view') === 'cart') {
+  shopUrl.searchParams.delete('view');
+  history.replaceState(null, '', shopUrl.href);
+  viewCart();
+}

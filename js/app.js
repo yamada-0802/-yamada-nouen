@@ -1,4 +1,4 @@
-import { readData, photoUrl, renderGallery, publicLink } from './content.js?v=20261214';
+import { readData, photoUrl, validDate, renderGallery, socialUrl } from './content.js?v=indigo-1';
 
 async function loadSettings() {
   try {
@@ -6,31 +6,31 @@ async function loadSettings() {
     for (const slot of document.querySelectorAll('[data-photo], [data-background]')) {
       const key = slot.dataset.photo || slot.dataset.background;
       const src = photoUrl(data[key]);
-      if (!src) continue;
+      const current = slot.querySelector('img');
+      if (!src || current?.src === src) continue;
 
       // 新しい写真が読み込めるまで、HTMLやCSSの初期画像を表示する。
       const image = new Image();
       image.onload = () => {
-        if (slot.hasAttribute('data-photo')) {
+        if (current) {
           slot.replaceChildren(image);
         } else {
           slot.style.backgroundImage = 'url("' + src + '")';
-          slot.querySelector('.photo-status').hidden = true;
         }
       };
-      image.alt = slot.dataset.alt || '';
+      image.alt = current?.alt || '';
       image.decoding = 'async';
       image.src = src;
     }
 
     for (const link of document.querySelectorAll('[data-social]')) {
       const key = link.dataset.social;
-      const url = publicLink(data[key]);
-      if (!url?.startsWith('https:')) continue;
+      const url = socialUrl(key, data[key]);
+      if (!url) continue;
       link.href = url;
       link.hidden = false;
       link.rel = 'noopener noreferrer';
-      document.querySelector('[data-social-status="' + key + '"]').hidden = true;
+      link.parentElement.querySelector('[data-social-status]').hidden = true;
     }
   } catch {
     console.warn('農園の表示設定を読み込めませんでした。');
@@ -89,6 +89,8 @@ function setupGalleryPages(track) {
   track.addEventListener('scroll', update, { passive: true });
   new ResizeObserver(() => {
     pages.hidden = track.scrollWidth <= track.clientWidth + 1;
+    if (pages.hidden) track.removeAttribute('tabindex');
+    else track.tabIndex = 0;
     update();
   }).observe(track);
 }
@@ -116,7 +118,7 @@ async function loadNews() {
     if (!Array.isArray(entries)) throw new Error();
     const fragment = document.createDocumentFragment();
     for (const entry of entries) {
-      if (typeof entry.text !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(entry.date)) throw new Error();
+      if (typeof entry?.text !== 'string' || !entry.text.trim() || !validDate(entry.date)) throw new Error();
       const article = document.createElement('article');
       article.className = 'news-item';
       const time = document.createElement('time');
