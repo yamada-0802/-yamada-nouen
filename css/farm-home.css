@@ -618,35 +618,37 @@
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   align-content: start;
-  gap: 16px;
-  width: min(100%, 350px);
+  gap: 12px;
+  width: min(100%, clamp(252px, 68vw, 294px));
   justify-self: center;
 }
 #contact .action-button {
-  display: grid;
-  grid-template-columns: 24px 1fr 24px;
-  place-items: center;
+  width: 100%;
+  min-height: 46px;
+  padding: 8px 12px;
   gap: 8px;
-  min-height: 60px;
-  padding: 12px clamp(16px, 5.5vw, 24px);
-  border: 1px solid #8aa8c0;
   border-radius: 40px;
-  background: linear-gradient(#152f44, #0e2335);
-  box-shadow: inset 0 1px 0 #ffffff20, 0 3px #05101b;
-  font: 500 16px/1.4 var(--mincho);
-  letter-spacing: .06em;
-  transition: filter .16s, transform .12s, box-shadow .12s;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.45;
 }
+#contact .action-button svg { width: 18px; height: 18px; flex: none; }
 #contact .shop-button {
-  background: linear-gradient(#26658e, #154569);
-  border-color: #79a8c8;
-  box-shadow: inset 0 1px 1px #ffffff29, 0 3px #0b2c46, 0 5px 8px #0003;
-  font: 600 20px/1.4 Georgia, 'Times New Roman', serif;
-  letter-spacing: .13em;
+  display: grid;
+  grid-template-columns: 20px 1fr 20px;
+  place-items: center;
+  padding-inline: 22px;
+  background: linear-gradient(115deg, #0b344e, #0a2e48 55%, #0b354e);
+  border: 1px solid #82a6bc;
+  font: 600 17px/1.4 Georgia, 'Times New Roman', serif;
+  letter-spacing: .15em;
+  touch-action: manipulation;
+  /* iOS の長押し表示と文字選択を、下部の SHOP リンクだけに限って抑える。 */
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;
+  user-select: none;
 }
-#contact .action-button .shop-caption { display: flex; align-items: center; gap: 12px; }
-#contact .action-button .shop-crops { font: normal 19px/1 sans-serif; letter-spacing: .065em; }
-#contact .action-button::after {
+#contact .shop-button::after {
   content: "";
   width: 8px;
   height: 8px;
@@ -654,49 +656,64 @@
   border-right: 1.5px solid currentColor;
   transform: rotate(45deg);
 }
-@media (hover:hover) {
-  #contact .action-button:hover { filter: brightness(1.13); }
+#contact .shop-button > *, #contact .shop-button::after { pointer-events: none; }
+@media (hover: hover) {
+  #contact .shop-button:hover { background: #174c6b; }
 }
-#contact .action-button:active {
-  transform: translateY(2px);
-  box-shadow: inset 0 2px 6px #0003, 0 1px #0b2a41;
+#contact .shop-button:active {
+  background: #1e5878;
+  border-color: #a4cfe5;
+}
+#contact button:disabled {
+  background: #102333;
+  border: 1px solid #62798d;
+  color: #c7d5df;
+  -webkit-text-fill-color: currentColor;
+  opacity: 1;
+  cursor: default;
 }
 @media (min-width: 701px) and (max-width: 900px) {
   .bottom { grid-template-columns: 1fr 1fr; }
   #news { grid-column: 1 / -1; }
-  .socials { align-items: center; }
-}
-@media (max-width: 359px), (min-width: 701px) and (max-width: 1060px) {
-  #contact .action-button { padding-inline: 14px; font-size: 15px; letter-spacing: .02em; }
-}
-@media (prefers-reduced-motion: reduce) {
-  #contact .action-button { transition: none; }
 }
 .socials {
-  display: flex;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-self: center;
+  justify-self: center;
+  width: min(100%, 234px);
   justify-content: center;
-  gap: 25px;
-  border-left: 1px solid #40505c;
-  padding-left: 30px;
 }
 .socials > div { text-align: center; }
-.socials a { display: block; width: fit-content; margin: 0 auto 6px; line-height: 0; border-radius: 11px; }
-.socials h3 { margin: 0; font: inherit; font-size: 14px; min-width: 5em; }
-@media (min-width: 701px) {
-  .socials { min-width: max-content; }
+.socials > div + div { border-left: 1px solid #778897; }
+.socials a {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  margin: 0 auto;
+  border-radius: 11px;
 }
-.socials > div + div { flex-shrink: 0; border-left: 1px solid #55616c; padding-left: 25px; }
+.socials h3 { margin: 0; font: inherit; font-size: 14px; line-height: 1.4; }
+.socials svg { width: 34px; height: 34px; }
+@media (min-width: 901px) {
+  .socials {
+    width: clamp(198px, 20vw, 240px);
+    border-left: 1px solid #40505c;
+  }
+}
 .status { color: var(--muted); font-size: 14px; }
 .news-item time { display: block; font-size: 13px; }
 .news-item p { white-space: pre-line; }
 @media (max-width: 1000px) {
   .bottom { padding-inline: 5%; gap: 24px; }
-  .socials { padding-left: 20px; gap: 15px; }
 }
 @media (max-width: 700px) {
-  .bottom { padding: 28px 6%; grid-template-columns: 1fr; gap: 28px; }
-  .socials { justify-content: flex-start; padding-left: 0; border-left: 0; gap: 28px; }
-  .socials > div + div { padding-left: 28px; }
+  .bottom { padding: 24px 6% 26px; grid-template-columns: minmax(0, 1fr); gap: 26px; }
+  .news-item:last-child p { margin-bottom: 8px; }
+  .socials { width: min(100%, clamp(204px, 57vw, 244px)); }
+  .socials svg { width: 32px; height: 32px; }
+  .socials h3 { font-size: 13px; }
 }
 .footer-logo.footer-type { display: block; max-width: 100%; line-height: 0; }
 .footer-type img { display: block; width: 170px; max-width: 100%; height: auto; }
@@ -713,18 +730,16 @@
 }
 .footer-legal li + li { border-left: 1px solid #55616c; padding-left: 1em; }
 @media (max-width: 700px) {
+  footer { margin-inline: 5%; padding: 23px 0 32px; align-items: center; text-align: center; border-color: #58768c; }
+  .footer-type img { width: clamp(132px, 36vw, 156px); }
   .footer-legal { font-size: clamp(13px, 3.45vw, 14px); gap: .8em; }
   .footer-legal li + li { padding-left: .8em; }
 }
-@media (max-width: 359px), (min-width: 701px) and (max-width: 940px) {
+@media (max-width: 359px) {
+  .footer-legal { flex-direction: column; gap: 8px; }
+  .footer-legal li + li { border-left: 0; padding-left: 0; }
+}
+@media (min-width: 701px) and (max-width: 940px) {
   .footer-legal { flex-direction: column; align-items: flex-start; gap: 8px; }
   .footer-legal li + li { border-left: 0; padding-left: 0; }
 }
-
-#contact button:disabled {
-  width:100%; display:flex; align-items:center; justify-content:center; gap:8px;
-  padding-inline:8px; font-size:clamp(14px,3.8vw,16px); letter-spacing:0;
-  color:#c7d5df; -webkit-text-fill-color:currentColor; background:#122536;
-  border-color:#516a7e; box-shadow:none; filter:none; transform:none; opacity:1; cursor:default;
-}
-#contact button:disabled::after {content:none;}
