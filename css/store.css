@@ -5,7 +5,6 @@
 }
 .store h1 { margin: 0; font-size: clamp(28px, 4vw, 46px); letter-spacing: .08em; }
 .store-heading { border-bottom: 1px solid #375066; }
-.store-heading p { color: #d5e1e9; }
 .preview-note { margin: 14px 0 0; color: #c4d4df; font-size: .88rem; }
 .store-product {
   display: grid;
@@ -53,7 +52,6 @@
 .box-value { font-size: clamp(16px, 4.8cqi, 21px); background: #fff; color: #101b26; padding: 4px; font-weight: 650; }
 .selection-total { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 4px 12px; border-top: 1px solid #576d7c; margin: 10px 0 0; padding: 12px 0; }
 .selection-total span { display: inline-flex; gap: .18em; align-items: baseline; }
-.selection-total svg { align-self: center; }
 .selection-total span + span { border-left: 1px solid #71808b; padding-left: 12px; }
 .selection-total b { font-size: 1.2em; font-variant-numeric: tabular-nums; }
 .add-boxes { width: 100%; }
@@ -61,19 +59,6 @@
   .selection-total { gap: 4px 6px; font-size: .87rem; }
   .selection-total span + span { padding-left: 6px; }
 }
-.delivery {
-  display: grid;
-  grid-template-columns: auto 1fr;
-  gap: 24px;
-  background: #f8fafb;
-  color: #112636;
-  padding: clamp(18px, 3vw, 32px);
-  margin-top: 28px;
-  border-radius: 6px;
-}
-.delivery h2 { font-size: 1.25rem; margin-bottom: 0; }
-.delivery p { margin-bottom: .5em; }
-.delivery p:last-child { margin-bottom: 0; }
 #review-details { margin: 28px 0; color: #fff; }
 
 /* お問い合わせ */
@@ -127,7 +112,6 @@
     word-break: keep-all;
     overflow-wrap: anywhere;
   }
-  .delivery { grid-template-columns: minmax(0, 1fr); gap: 16px; }
   .store-product {
     grid-template-columns: min(42vw, 190px) minmax(0, 1fr);
     gap: 0 14px;
@@ -182,7 +166,6 @@
   gap: 8px;
   padding-bottom: 10px;
 }
-.catalog .store-caption { margin: 0; }
 .catalog .cart-jump, .catalog .back-to-products, .catalog .form-status button {
   color: #aadffc;
   background: none;
@@ -316,23 +299,9 @@
   overflow-wrap: anywhere;
 }
 .payment-steps h3 { font-size: 1.07rem; margin: 0 0 14px; font-weight: 600; line-height: 1.5; }
-.payment-steps ol { list-style: none; padding: 0; margin: 0; counter-reset: step; }
-.payment-steps li { display: grid; grid-template-columns: 1.6rem minmax(0, 1fr); gap: 10px; line-height: 1.65; }
-.payment-steps li + li { margin-top: 12px; }
-.payment-steps li::before {
-  counter-increment: step;
-  content: counter(step);
-  border-radius: 50%;
-  height: 1.6rem;
-  background: #c0e6f6;
-  color: #103046;
-  text-align: center;
-  font: 600 14px/1.6rem sans-serif;
-}
 .payment-steps p { margin: 16px 0 0; border-top: 1px solid #365768; padding-top: 12px; font-size: .94rem; color: #bfe6f8; }
 
 /* 箱ごとの価格と、1玉入り・2玉入りに共通の数量上限を同時に表示する。 */
 .product-order .pack-prices { margin-bottom: 4px; }
 #payment-preview-status { text-wrap: pretty; }
-#open-order-review[hidden] { display: none; }
 .step.plus:disabled { background: #24465c; }

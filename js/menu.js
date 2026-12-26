@@ -7,23 +7,23 @@ function setMenuOpen(open) {
   toggle.setAttribute('aria-label', open ? 'メニューを閉じる' : 'メニューを開く');
 }
 
-function closeMenu() {
-  setMenuOpen(false);
-  toggle.focus();
-}
-
 toggle.addEventListener('click', () => setMenuOpen(toggle.getAttribute('aria-expanded') !== 'true'));
-nav.addEventListener('click', event => {
-  if (event.target.closest('a')) closeMenu();
-});
 document.addEventListener('keydown', event => {
-  if (event.key === 'Escape' && nav.classList.contains('open')) closeMenu();
+  if (event.key === 'Escape' && nav.classList.contains('open')) {
+    setMenuOpen(false);
+    toggle.focus();
+  }
 });
 
-function closeOutsideHeader(event) {
-  if (nav.classList.contains('open') && !event.target.closest('.header')) setMenuOpen(false);
+// 見出しのロゴを含め、リンクを選んだらメニューを閉じる。
+function dismissMenu(event) {
+  if (!nav.classList.contains('open')) return;
+  const target = event.target;
+  if (!target.closest('.header') || (event.type === 'click' && target.closest('a'))) {
+    setMenuOpen(false);
+  }
 }
 
-document.addEventListener('click', closeOutsideHeader);
-document.addEventListener('focusin', closeOutsideHeader);
+document.addEventListener('click', dismissMenu);
+document.addEventListener('focusin', dismissMenu);
 matchMedia('(min-width: 701px)').addEventListener('change', () => setMenuOpen(false));

@@ -8,14 +8,14 @@
   <meta name="robots" content="noindex">
   <title>商品一覧 | 山田農園</title>
   <link rel="icon" href="assets/icons/favicon-yamada-48.png">
-  <link rel="stylesheet" href="css/style.css?v=indigo-1">
-  <link rel="stylesheet" href="css/store.css?v=indigo-1">
-  <script defer src="js/menu.js?v=indigo-1"></script>
-  <script defer src="data/catalog.js?v=indigo-1"></script>
-  <script defer src="js/cart.js?v=indigo-1"></script>
-  <script defer src="js/shop.js?v=indigo-1"></script>
-  <link rel="stylesheet" href="css/delivery.css?v=indigo-1">
-  <link rel="stylesheet" href="css/indigo.css?v=indigo-1">
+  <link rel="stylesheet" href="css/style.css?v=20261226-1">
+  <link rel="stylesheet" href="css/store.css?v=20261226-1">
+  <script defer src="js/menu.js?v=20261226-1"></script>
+  <script defer src="data/catalog.js?v=20261226-1"></script>
+  <script defer src="js/cart.js?v=20261226-1"></script>
+  <script defer src="js/shop.js?v=20261226-1"></script>
+  <link rel="stylesheet" href="css/delivery.css?v=20261226-1">
+  <link rel="stylesheet" href="css/indigo.css?v=20261226-1">
 </head>
 <body class="indigo">
   <a class="skip" href="#main">本文へ</a>
@@ -35,11 +35,37 @@
   <main class="store catalog" id="main">
     <div class="store-heading">
       <h1>商品一覧</h1>
-      <p class="store-caption" hidden>山田農園のすいか</p>
       <button class="cart-jump" type="button" aria-controls="basket" hidden>カートを見る<span id="cart-count"></span></button>
     </div>
     <p class="preview-note">現在は販売期間外です。ご注文は承っておりません。<br>カートで仮価格の合計をご覧いただけます。</p>
     <div id="products"></div>
+    <template id="product-template">
+      <section class="store-product">
+        <img class="store-photo" alt="">
+        <div class="product-order">
+          <h2><small></small></h2>
+          <p></p>
+          <p class="pack-prices"></p>
+          <p class="stock-note" role="status">仮価格</p>
+          <div class="pack-list"></div>
+          <p class="selection-total" aria-live="polite" aria-atomic="true">
+            <span>合計 <b class="melon-count">0</b>玉</span>
+            <span><b class="selected-price">0</b>円</span>
+          </p>
+          <button class="action-button add-boxes" type="button" disabled>カートに入れる</button>
+          <p class="form-status" role="status"></p>
+        </div>
+      </section>
+    </template>
+    <template id="box-template">
+      <div class="box-row" role="group">
+        <span aria-hidden="true" class="box-art"></span>
+        <span class="box-label"><strong></strong></span>
+        <button class="step minus" type="button">−</button>
+        <span class="box-value"></span>
+        <button class="step plus" type="button">＋</button>
+      </div>
+    </template>
     <noscript>商品の選択にはJavaScriptを有効にしてください。</noscript>
     <section class="order-preview" id="basket" aria-labelledby="payment-preview-title">
       <h2 id="payment-preview-title" tabindex="-1">カートの中身</h2>

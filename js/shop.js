@@ -22,7 +22,7 @@ document.querySelector('.back-to-products').addEventListener('click', () => {
 
 const refreshChoices = [];
 function renderOrderPreview() {
-  const count = renderCart(cart, rows, totalOutput, (key, qty, increase) => {
+  const { boxes: count } = renderCart(cart, rows, totalOutput, (key, qty, increase) => {
     const line = cart.get(key);
     if (!line || qty > maxBoxQuantity) return;
     if (qty) line.qty = qty;
@@ -47,29 +47,11 @@ function renderOrderPreview() {
   products.querySelectorAll('.form-status').forEach(el => el.replaceChildren());
 }
 
-function boxIllustration(count) {
-  return `<span aria-hidden="true" class="box-art fruit-${count}"></span>`;
-}
-
+const productTemplate = document.getElementById('product-template').content.firstElementChild;
+const boxTemplate = document.getElementById('box-template').content.firstElementChild;
 for (const product of farmCatalog.products) {
-  const row = document.createElement('section');
-  row.className = 'store-product';
+  const row = productTemplate.cloneNode(true);
   row.setAttribute('aria-labelledby', product.id);
-  row.innerHTML = `
-    <img class="store-photo" alt="">
-    <div class="product-order">
-      <h2><small></small></h2>
-      <p></p>
-      <p class="pack-prices"></p>
-      <p class="stock-note" role="status">仮価格</p>
-      <div class="pack-list"></div>
-      <p class="selection-total" aria-live="polite" aria-atomic="true">
-        <span>合計 <b class="melon-count">0</b>玉</span>
-        <span><b class="selected-price">0</b>円</span>
-      </p>
-      <button class="action-button add-boxes" type="button" disabled>カートに入れる</button>
-      <p class="form-status" role="status"></p>
-    </div>`;
   const photo = row.querySelector('.store-photo');
   photo.src = product.image;
   photo.alt = product.name + 'の' + product.flesh + 'の断面';
@@ -77,38 +59,31 @@ for (const product of farmCatalog.products) {
   productTitle.id = product.id;
   productTitle.prepend(product.name);
   productTitle.querySelector('small').textContent = product.flesh;
-  row.querySelector('.product-order > p').textContent = product.id === 'red'
-    ? 'みずみずしい甘さと、シャリッとした食感。' : product.description;
+  row.querySelector('.product-order > p').textContent = product.description;
   row.querySelector('.pack-prices').textContent = farmCatalog.shipping.included ? '税込・送料込み' : '税込';
   const add = row.querySelector('.add-boxes');
   add.prepend(document.querySelector('.shop-link svg').cloneNode(true));
   const status = row.querySelector('.form-status');
   const selections = product.boxes.map(box => {
-    const pack = document.createElement('div');
-    pack.className = 'box-row';
-    pack.setAttribute('role', 'group');
+    const pack = boxTemplate.cloneNode(true);
     const name = product.name + ' ' + box.count + '玉入り';
     pack.setAttribute('aria-label', name);
-    pack.innerHTML = `${boxIllustration(box.count)}
-      <span class="box-label"><strong></strong></span>
-      <button class="step minus" type="button">−</button>
-      <span class="box-value"></span>
-      <button class="step plus" type="button">＋</button>`;
+    pack.querySelector('.box-art').classList.add('fruit-' + box.count);
     pack.querySelector('.box-label').prepend(box.count + '玉入り');
     pack.querySelector('strong').textContent = yen.format(box.price) + '円';
     const minus = pack.querySelector('.minus');
     const plus = pack.querySelector('.plus');
     const value = pack.querySelector('.box-value');
     const key = product.id + ':' + box.count;
-    const selection = { box, qty: unaddedBoxes.get(key) || 0, key, minus, plus, value };
+    const selection = { box, qty: unaddedBoxes.get(key)?.qty ?? 0, key, minus, plus, value };
     for (const [button, delta, action] of [[minus, -1, '減らす'], [plus, 1, '増やす']]) {
       button.setAttribute('aria-label', name + 'を1箱' + action);
       button.addEventListener('click', () => {
-        if (delta > 0 && plus.disabled) return;
-        selection.qty = Math.max(0, Math.min(maxBoxQuantity, selection.qty + delta));
-        if (selection.qty) unaddedBoxes.set(key, selection.qty);
+        if (button.disabled) return;
+        selection.qty += delta;
+        if (selection.qty) unaddedBoxes.set(key, { product, box, qty: selection.qty });
         else unaddedBoxes.delete(key);
-        savePending();
+        store(pendingKey, unaddedBoxes);
         status.textContent = '';
         updateSelection();
       });
@@ -120,10 +95,10 @@ for (const product of farmCatalog.products) {
   function updateSelection() {
     let overflow = false;
     let melons = 0, total = 0;
-    for (const {box, qty, value, minus, plus} of selections) {
+    for (const { key, box, qty, value, minus, plus } of selections) {
       value.textContent = qty + '箱';
       minus.disabled = qty === 0;
-      const inCart = cart.get(product.id + ':' + box.count)?.qty ?? 0;
+      const inCart = cart.get(key)?.qty ?? 0;
       plus.disabled = qty + inCart >= maxBoxQuantity;
       if (qty + inCart > maxBoxQuantity) overflow = true;
       melons += qty * box.count;
@@ -149,7 +124,7 @@ for (const product of farmCatalog.products) {
       unaddedBoxes.delete(item.key);
       item.qty = 0;
     }
-    savePending();
+    store(pendingKey, unaddedBoxes);
     renderOrderPreview();
     const view = document.createElement('button');
     view.type = 'button';

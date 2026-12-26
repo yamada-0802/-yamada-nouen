@@ -37,19 +37,6 @@ async function loadSettings() {
   }
 }
 
-function showEmptyGallery(track) {
-  for (const caption of ['土づくり', 'マルチ張り', '定植', '生育状況']) {
-    const figure = document.createElement('figure');
-    const empty = document.createElement('div');
-    empty.className = 'empty-photo';
-    empty.textContent = '写真未設定';
-    const text = document.createElement('figcaption');
-    text.textContent = caption;
-    figure.append(empty, text);
-    track.append(figure);
-  }
-}
-
 function setupGalleryPages(track) {
   const pages = document.querySelector('#gallery-pages');
   const figures = [...track.querySelectorAll('figure')];
@@ -101,12 +88,9 @@ async function loadGallery() {
   try {
     const entries = await readData('gallery');
     renderGallery(track, entries);
-    if (!entries.length) {
-      status.textContent = '写真未設定';
-      showEmptyGallery(track);
-    }
+    if (!entries.length) status.textContent = '作業写真は準備中です。';
   } catch {
-    status.textContent = '写真データを読み込めませんでした。gallery.jsonを確認してください。';
+    status.textContent = '作業写真を読み込めませんでした。時間をおいて、もう一度お試しください。';
   }
   setupGalleryPages(track);
 }
@@ -130,8 +114,9 @@ async function loadNews() {
       fragment.append(article);
     }
     if (entries.length) container.replaceChildren(fragment);
+    else container.textContent = '現在、お知らせはありません。';
   } catch {
-    container.textContent = 'お知らせデータを読み込めませんでした';
+    container.textContent = 'お知らせを読み込めませんでした。時間をおいて、もう一度お試しください。';
   }
 }
 

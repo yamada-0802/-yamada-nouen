@@ -82,8 +82,12 @@ footer > small { font-size: 12px; }
 .brand-header { display: block; line-height: 0; flex-shrink: 0; }
 .brand-header img { display: block; width: 200px; height: auto; mix-blend-mode: screen; }
 
+@media (min-width: 701px) and (max-width: 1100px) {
+  .header { gap: 16px; }
+  .header nav { gap: 16px; }
+}
 @media (max-width: 1000px) {
-  .header nav { gap: 16px; font-size: 13px; }
+  .header nav { font-size: 13px; }
   .header { padding-left: 4%; padding-right: 4%; }
   .brand-header img { width: 175px; }
 }
@@ -91,9 +95,10 @@ footer > small { font-size: 12px; }
   .header nav { margin-left: auto; }
   .header .shop-link { order: 2; }
 }
-@media (min-width: 701px) and (max-width: 850px) {
-  .header { gap: 12px; padding-inline: 2%; }
-  .header nav { gap: 8px; }
+@media (min-width: 701px) and (max-width: 900px) {
+  .header { gap: 8px; padding-inline: 2%; }
+  .header nav { gap: 7px; }
+  .brand-header img { width: clamp(120px, 17vw, 150px); }
 }
 @media (max-width: 700px) {
   body { font-size: 15px; }

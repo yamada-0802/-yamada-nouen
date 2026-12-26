@@ -1,11 +1,11 @@
 // 箱の玉数と税込・送料込みの仮価格。確定時はここで更新する。
 const farmCatalog = {
-  shipping: { included: true, regionalSurcharges: {} },
+  shipping: { included: true },
   products: [
     {
       id: 'red', name: '祭りばやしRG', flesh: '赤肉',
       image: 'assets/images/watermelon-red.webp',
-      description: 'シャリッとした食感とみずみずしさが魅力の、山田農園の主力品種です。',
+      description: 'みずみずしい甘さと、シャリッとした食感。',
       boxes: [{ count: 1, price: 5000 }, { count: 2, price: 9500 }]
     },
     {

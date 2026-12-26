@@ -47,6 +47,7 @@
   letter-spacing: .045em;
 }
 .delivery-item p {
+  margin: 0;
   font-size: clamp(14px, 3.72vw, 16px);
   color: #e3eaf0;
   line-height: 1.72;

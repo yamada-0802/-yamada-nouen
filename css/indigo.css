@@ -1,5 +1,6 @@
 /* 山田農園 商品一覧と内訳 */
 .indigo {
+  container-type:inline-size;
   --mincho:"Hiragino Mincho ProN","Yu Mincho","Noto Serif JP","Noto Serif CJK JP",serif;
   --navy:#071929;
   --cream:#fff8ed;
@@ -14,7 +15,7 @@
   -webkit-text-size-adjust:100%;
 }
 .indigo .sr-only {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;}
-.indigo :is(button,a,summary,label.check) {touch-action:manipulation;}
+.indigo :is(button,a) {touch-action:manipulation;}
 .indigo :focus-visible {outline-color:#f6d7a7;outline-offset:3px;}
 .indigo .header {background:none;padding:12px 5%;min-height:68px;margin:auto;max-width:1200px;}
 .indigo .header .brand-header {display:flex;align-items:center;min-height:44px;}
@@ -100,12 +101,14 @@
 .indigo #confirmed-total span {font-size:15px;}
 .indigo #confirmed-total small {font-size:12px;color:var(--ice);}
 .indigo .payment-steps {border:none;background:none;padding:0;margin:18px 0 12px;}
-.indigo .payment-steps h3,.indigo #final h3 {font-size:19px;margin:20px 0 7px;}
+.indigo .payment-steps h3 {font-size:19px;margin:20px 0 7px;}
 .indigo .payment-steps p {color:var(--ice);border:0;padding:0;margin:0;font-size:15px;line-height:1.65;}
 .indigo .payment-steps p strong {font-weight:500;color:var(--cream);}
 .indigo .store::after {
   content:"";display:block;pointer-events:none;
-  width:100vw;height:min(30vw,245px);margin:6px calc(50% - 50vw) 0;
+  height:min(30vw,245px);margin:6px auto 0;
+  /* 縦スクロールバーを除いた本文の幅いっぱいに背景を広げる。 */
+  width:100cqw;margin-inline:calc(50% - 50cqw);
   background:url('../assets/images/mountains-watermelon.webp') left 12%/137% auto no-repeat,
              linear-gradient(180deg,#092239 0%,#284b68 48%,#0e2c48 77%,#041321 100%);
   opacity:.62;
@@ -137,8 +140,7 @@
   .indigo .catalog .cart-lines strong {font-size:16px;}
   .indigo .delivery-item h3 {font-size:17px;}
   .indigo .delivery-item p {font-size:14px;}
-  .indigo .order-preview h2 {margin-bottom:6px;}
-  .indigo .order-preview h2 {scroll-margin-top:8px;}
+  .indigo .order-preview h2 {margin-bottom:6px;scroll-margin-top:8px;}
   .indigo .store-heading {min-height:52px;padding-bottom:7px;}
   .indigo footer {gap:6px;align-items:center;}
 }
@@ -158,9 +160,9 @@
   .indigo .preview-note {margin-top:6px;}
   .indigo .selection-total {padding:7px 0;}
 }
-@media(min-width:701px) and (max-width:850px) {
-  .indigo .header {padding-inline:2%;gap:10px;}
-  .indigo .brand-header img {width:140px;}
+@media(min-width:701px) and (max-width:900px) {
+  .indigo .header {padding-inline:2%;}
+  .indigo .brand-header img {width:clamp(120px,17vw,150px);}
 }
 .indigo .order-review {max-width:760px;}
 .indigo #edit-cart {max-width:390px;margin:24px auto 0;}

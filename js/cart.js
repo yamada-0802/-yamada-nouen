@@ -4,63 +4,54 @@ const maxBoxQuantity = 99;
 const cartKey = 'yamada.cart.v1:' + new URL('.', location.href).pathname;
 
 function cartHash(cart) {
+  if (!cart.size) return '';
   const items = Array.from(cart.values(), ({ product, box, qty }) => [product.id, box.count, qty]);
   return '#cart=' + encodeURIComponent(JSON.stringify(items));
 }
 
 function readCart(hash) {
-  if (!hash || !hash.startsWith('#cart=') || hash.length > 1000) return new Map();
+  if (!hash || !hash.startsWith('#cart=') || hash.length > 1000) return null;
   try {
     const data = JSON.parse(decodeURIComponent(hash.slice(6)));
-    if (!Array.isArray(data) || data.length > 20) return new Map();
+    if (!Array.isArray(data) || data.length > 20) return null;
     const lines = new Map();
     for (const entry of data) {
-      if (!Array.isArray(entry) || entry.length !== 3) return new Map();
+      if (!Array.isArray(entry) || entry.length !== 3) return null;
       const [id, count, qty] = entry;
-      if (!Number.isInteger(qty) || qty < 1 || qty > maxBoxQuantity) return new Map();
+      if (!Number.isInteger(qty) || qty < 1 || qty > maxBoxQuantity) return null;
       const product = farmCatalog.products.find(item => item.id === id);
       const box = product?.boxes.find(item => item.count === count);
-      if (!box || lines.has(id + ':' + count)) return new Map();
+      if (!box || lines.has(id + ':' + count)) return null;
       lines.set(id + ':' + count, { product, box, qty });
     }
     return lines;
-  } catch { return new Map(); }
+  } catch { return null; }
 }
 
-// カートに入れる前の箱数は合計と分け、このタブだけに保持する。
+// 不正な旧リンクは無視する。空のカートとは区別して、タブ内の保存内容を守る。
 const pendingKey = cartKey + '.pending';
-function readPending() {
-  try {
-    const rows = readCart(sessionStorage.getItem(pendingKey));
-    return new Map(Array.from(rows, ([key,line])=>[key,line.qty]));
-  } catch { return new Map(); }
-}
-const unaddedBoxes = readPending();
-function savePending() {
-  try {
-    const choices = Array.from(unaddedBoxes, ([key,qty]) => {
-      const [id, count] = key.split(':');
-      return [id, Number(count), qty];
-    });
-    if (choices.length) sessionStorage.setItem(pendingKey, '#cart='+encodeURIComponent(JSON.stringify(choices)));
-    else sessionStorage.removeItem(pendingKey);
-  } catch { /* タブ内保存が無効でも、その場で選択できる。 */ }
-}
-function savedCart() {
-  try { return sessionStorage.getItem(cartKey); } catch { return null; }
+function stored(key) {
+  try { return sessionStorage.getItem(key) || ''; }
+  catch { return null; }
 }
 
-// 従来のカートリンクも受け付ける。保存できない場合のみページ間でハッシュを使う。
-const cart = readCart(location.hash.startsWith('#cart=') ? location.hash : savedCart());
-function saveCart() {
-  const hash = cart.size ? cartHash(cart) : '';
-  let fallback = '';
+function store(key, lines) {
+  const hash = cartHash(lines);
   try {
-    if (hash) sessionStorage.setItem(cartKey, hash);
-    else sessionStorage.removeItem(cartKey);
+    if (hash) sessionStorage.setItem(key, hash);
+    else sessionStorage.removeItem(key);
+    return '';
   } catch {
-    fallback = hash;
+    // 保存できない場合は、カートに入れた分だけ画面間のリンクで引き継ぐ。
+    return hash;
   }
+}
+
+const cart = readCart(location.hash) ?? readCart(stored(cartKey)) ?? new Map();
+const unaddedBoxes = readCart(stored(pendingKey)) ?? new Map();
+
+function saveCart() {
+  const fallback = store(cartKey, cart);
   if (location.hash !== fallback && (fallback || location.hash.startsWith('#cart='))) {
     history.replaceState(null, '', location.pathname + location.search + fallback);
   }
@@ -69,9 +60,13 @@ function saveCart() {
 }
 
 window.addEventListener('pageshow', event => {
-  // ブラウザの「戻る」で変更前の数量を復元しない。
-  if (event.persisted && !location.hash.startsWith('#cart=') &&
-      cartHash(readCart(savedCart())) !== cartHash(cart)) location.reload();
+  // 別の履歴で変更したカートと、まだ追加していない箱数の両方を反映する。
+  if (!event.persisted || location.hash.startsWith('#cart=')) return;
+  const changed = (key, lines) => {
+    const current = stored(key);
+    return current !== null && current !== cartHash(lines);
+  };
+  if (changed(cartKey, cart) || changed(pendingKey, unaddedBoxes)) location.reload();
 });
 window.addEventListener('hashchange', () => {
   if (location.hash.startsWith('#cart=')) location.reload();
@@ -122,5 +117,5 @@ function renderCart(cart, list, summary, changeQuantity) {
   const shipping = document.createElement('small');
   shipping.textContent = '税込・送料込み';
   summary.replaceChildren(units, amount, shipping);
-  return boxes;
+  return { boxes, total };
 }
